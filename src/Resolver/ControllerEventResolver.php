@@ -7,7 +7,7 @@ use Pelso\OpenAPIValidatorBundle\Annotation\ValidatorAnnotationInterface;
 use Pelso\OpenAPIValidatorBundle\Annotation\ValidatorProfile;
 use Pelso\OpenAPIValidatorBundle\Exceptions\NonExistingValidatorProfileException;
 use Pelso\OpenAPIValidatorBundle\Exceptions\UndeterminableValidatorException;
-use Symfony\Component\HttpKernel\Event\FilterControllerEvent;
+use Symfony\Component\HttpKernel\Event\ControllerEvent;
 
 class ControllerEventResolver
 {
@@ -32,7 +32,7 @@ class ControllerEventResolver
      * @throws UndeterminableValidatorException
      */
     public function resolveAsValidator(
-        FilterControllerEvent $event
+        ControllerEvent $event
     ): ValidatorAnnotationInterface {
         [$controllerObject, $actionName] = $event->getController();
         $controllerClassName = get_class($controllerObject);

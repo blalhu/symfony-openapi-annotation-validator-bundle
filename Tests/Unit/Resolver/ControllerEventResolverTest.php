@@ -19,9 +19,10 @@ use Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor\NoAnnotationController;
 use Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor\ProfileAnnotationController;
 use PHPUnit\Framework\TestCase;
 use Respect\Validation\Rules\Control;
-use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpKernel\Event\FilterControllerEvent;
+use Symfony\Component\HttpKernel\Event\ControllerEvent;
+use Symfony\Component\HttpKernel\HttpKernelInterface;
 
 class ControllerEventResolverTest extends TestCase
 {
@@ -47,7 +48,7 @@ class ControllerEventResolverTest extends TestCase
     /**
      * @dataProvider annotationDataProvider
      *
-     * @param Controller $controller
+     * @param AbstractController $controller
      * @param string $actionName
      * @param string $validatorClass
      * @param string $providerName
@@ -60,7 +61,7 @@ class ControllerEventResolverTest extends TestCase
      * @throws \ReflectionException
      */
     public function testAnnotation(
-        Controller $controller,
+        AbstractController $controller,
         string $actionName,
         string $validatorClass,
         string $providerName,
@@ -149,12 +150,12 @@ class ControllerEventResolverTest extends TestCase
     }
 
     private function getControllerEventMock(
-        Controller $controller,
+        AbstractController $controller,
         string $actionName
-    ): FilterControllerEvent {
-        $controllerEvent = $this->createMock(FilterControllerEvent::class);
+    ): HttpKernelInterface {
+        $controllerEvent = $this->createMock(HttpKernelInterface::class);
         $controllerEvent->method('getRequest')->willReturn(new Request());
-        $controllerEvent->method('isMasterRequest')->willReturn(true);
+        $controllerEvent->method('isMainRequest')->willReturn(true);
         $controllerEvent->method('getController')->willReturn([
             $controller,
             $actionName

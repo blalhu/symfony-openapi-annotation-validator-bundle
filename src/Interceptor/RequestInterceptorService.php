@@ -12,7 +12,7 @@ use Pelso\OpenAPIValidatorBundle\Exceptions\ValidationErrorException;
 use Pelso\OpenAPIValidatorBundle\Formatter\ValidationErrorExceptionMessageFormatterInterface;
 use Pelso\OpenAPIValidatorBundle\Resolver\ControllerEventResolver;
 use Pelso\OpenAPIValidatorBundle\Validator\RequestValidatorInterface;
-use Symfony\Component\HttpKernel\Event\FilterControllerEvent;
+use Symfony\Component\HttpKernel\Event\ControllerEvent;
 
 class RequestInterceptorService implements RequestInterceptorInterface
 {
@@ -57,10 +57,10 @@ class RequestInterceptorService implements RequestInterceptorInterface
      * @throws NonExistingErrorActionException
      * @throws NonExistingValidatorProfileException
      */
-    public function onKernelController(FilterControllerEvent $filterControllerEvent)
+    public function onKernelController(ControllerEvent $ControllerEvent)
     {
-        if (!$filterControllerEvent->isMasterRequest()
-            || !is_array($filterControllerEvent->getController())
+        if (!$ControllerEvent->isMainRequest()
+            || !is_array($ControllerEvent->getController())
         ) {
             return;
         }
@@ -68,14 +68,14 @@ class RequestInterceptorService implements RequestInterceptorInterface
         try {
             /** @var ValidatorAnnotationInterface|null $annotation */
             $annotation = $this->controllerEventResolver
-                ->resolveAsValidator($filterControllerEvent);
+                ->resolveAsValidator($ControllerEvent);
         } catch (UndeterminableValidatorException $exception) {
             return;
         }
 
         try {
             $this->requestValidator->validate(
-                $filterControllerEvent->getRequest(),
+                $ControllerEvent->getRequest(),
                 $this->providerCollection->get($annotation->getProviderName())
             );
 
@@ -88,7 +88,7 @@ class RequestInterceptorService implements RequestInterceptorInterface
                 $this->errorActionServices[$errorActionServiceId]->triggerAction(
                     $this->errorMessageFormatterServices[$annotation->getErrorMessageFormatter()]->format($exception),
                     $exception,
-                    $filterControllerEvent
+                    $ControllerEvent
                 );
             }
         }

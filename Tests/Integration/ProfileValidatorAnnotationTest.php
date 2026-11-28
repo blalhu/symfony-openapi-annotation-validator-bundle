@@ -50,7 +50,7 @@ class ProfileValidatorAnnotationTest extends ExtensionKernelTestCase
             'openapi_yaml_list' => [
                 [
                     'name' => 'default',
-                    'uri' => '%kernel.root_dir%/Resources/openapi.yaml',
+                    'uri' => '%kernel.project_dir%/Tests/Integration/TestApp/Resources/openapi.yaml',
                 ]
             ],
             'profiles' => [

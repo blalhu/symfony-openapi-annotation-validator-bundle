@@ -21,8 +21,8 @@ class BundleConfiguration implements ConfigurationInterface
      */
     public function getConfigTreeBuilder()
     {
-        $treeBuilder = new TreeBuilder();
-        $rootNode = $treeBuilder->root('pelso_open_api_validator_bundle');
+        $treeBuilder = new TreeBuilder('pelso_open_api_validator_bundle');
+        $rootNode = $treeBuilder->getRootNode();
 
         $rootNode
             ->children()

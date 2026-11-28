@@ -6,7 +6,9 @@ use Pelso\OpenAPIValidatorBundle\Action\BadRequestResponseErrorAction;
 use Pelso\OpenAPIValidatorBundle\Action\ErrorActionInterface;
 use Pelso\OpenAPIValidatorBundle\Exceptions\ValidationErrorException;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\HttpKernel\Event\FilterControllerEvent;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Event\ControllerEvent;
+use Symfony\Component\HttpKernel\HttpKernelInterface;
 
 class BadRequestResponseErrorActionTest extends TestCase
 {
@@ -41,18 +43,22 @@ class BadRequestResponseErrorActionTest extends TestCase
         $controller = function () {
         };
 
-        $filterControllerEvent = $this->createMock(FilterControllerEvent::class);
-        $filterControllerEvent->method('setController')->willReturnCallback(function ($callable) use (&$controller) {
-            $controller = $callable;
-        });
+        $event = new ControllerEvent(
+            $this->createMock(HttpKernelInterface::class),
+            $controller,
+            Request::create('/example', 'POST'),
+            HttpKernelInterface::MAIN_REQUEST
+        );
 
         (new BadRequestResponseErrorAction([$errorController, 'badRequestAction']))->triggerAction(
             '',
             new ValidationErrorException(new \Exception()),
-            $filterControllerEvent
+            $event
         );
 
         $controller();
+
+
 
         $this->assertTrue($errorController->methodCalled());
     }

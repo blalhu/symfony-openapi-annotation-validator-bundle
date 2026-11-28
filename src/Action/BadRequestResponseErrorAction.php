@@ -4,7 +4,8 @@ namespace Pelso\OpenAPIValidatorBundle\Action;
 
 use Pelso\OpenAPIValidatorBundle\Controller\BadRequestResponseController;
 use Pelso\OpenAPIValidatorBundle\Exceptions\ValidationErrorException;
-use Symfony\Component\HttpKernel\Event\FilterControllerEvent;
+use Symfony\Component\HttpKernel\Event\ControllerEvent;
+
 
 class BadRequestResponseErrorAction implements ErrorActionInterface
 {
@@ -22,7 +23,7 @@ class BadRequestResponseErrorAction implements ErrorActionInterface
     public function triggerAction(
         string $formattedErrorMessage,
         ValidationErrorException $exception,
-        FilterControllerEvent $controllerEvent
+        ControllerEvent $controllerEvent
     ): void {
         $controllerEvent->setController(function () use ($exception, $formattedErrorMessage) {
             return call_user_func_array(

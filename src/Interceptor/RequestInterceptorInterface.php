@@ -2,9 +2,9 @@
 
 namespace Pelso\OpenAPIValidatorBundle\Interceptor;
 
-use Symfony\Component\HttpKernel\Event\FilterControllerEvent;
+use Symfony\Component\HttpKernel\Event\ControllerEvent;
 
 interface RequestInterceptorInterface
 {
-    public function onKernelController(FilterControllerEvent $filterControllerEvent);
+    public function onKernelController(ControllerEvent $ControllerEvent);
 }

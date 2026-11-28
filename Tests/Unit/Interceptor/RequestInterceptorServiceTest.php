@@ -30,7 +30,7 @@ use Pelso\OpenAPIValidatorBundle\Resolver\ValidatorProfileResolver;
 use Pelso\OpenAPIValidatorBundle\Validator\RequestValidator;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpKernel\Event\FilterControllerEvent;
+use Symfony\Component\HttpKernel\Event\ControllerEvent;
 
 class RequestInterceptorServiceTest extends TestCase
 {
@@ -43,7 +43,7 @@ class RequestInterceptorServiceTest extends TestCase
     /** @var OpenAPIProviderCollectionInterface */
     private $providerCollection;
 
-    /** @var FilterControllerEvent */
+    /** @var ControllerEvent */
     private $event;
 
     public function setUp()
@@ -56,9 +56,9 @@ class RequestInterceptorServiceTest extends TestCase
         $this->providerCollection->method('get')
             ->willReturn($this->createMock(OpenAPIProviderInterface::class));
 
-        $this->event = $this->createMock(FilterControllerEvent::class);
+        $this->event = $this->createMock(ControllerEvent::class);
         $this->event->method('getRequest')->willReturn($this->createMock(Request::class));
-        $this->event->method('isMasterRequest')->willReturn(true);
+        $this->event->method('isMainRequest')->willReturn(true);
         $this->event->method('getController')->willReturn([]);
     }
 
@@ -73,7 +73,7 @@ class RequestInterceptorServiceTest extends TestCase
     }
 
     /**
-     * @param bool $isMasterRequestValue
+     * @param bool $isMainRequestValue
      * @param $getControllerValue
      * @param bool $expectedToCallResolveAsValidator
      * @param bool $expectedToCallValidate
@@ -87,7 +87,7 @@ class RequestInterceptorServiceTest extends TestCase
      * @dataProvider requestContextCheckingDataProvider
      */
     public function testRequestContextChecking(
-        bool $isMasterRequestValue,
+        bool $isMainRequestValue,
         $getControllerValue,
         bool $expectedToCallResolveAsValidator,
         bool $expectedToCallValidate
@@ -131,9 +131,9 @@ class RequestInterceptorServiceTest extends TestCase
         );
 
 
-        $event = $this->createMock(FilterControllerEvent::class);
+        $event = $this->createMock(ControllerEvent::class);
         $event->method('getRequest')->willReturn($this->createMock(Request::class));
-        $event->method('isMasterRequest')->willReturn($isMasterRequestValue);
+        $event->method('isMainRequest')->willReturn($isMainRequestValue);
         $event->method('getController')->willReturn($getControllerValue);
         $interceptor->onKernelController($event);
 
@@ -145,25 +145,25 @@ class RequestInterceptorServiceTest extends TestCase
     {
         return [
             'NotMasterRequest__ValidController' => [
-                'isMasterRequest' => false,
+                'isMainRequest' => false,
                 'getController' => [],
                 'expectedToCallResolveAsValidator' => false,
                 'expectedToCallValidate' => false,
             ],
-            'IsMasterRequest__InvalidController' => [
-                'isMasterRequest' => true,
+            'isMainRequest__InvalidController' => [
+                'isMainRequest' => true,
                 'getController' => true,
                 'expectedToCallResolveAsValidator' => false,
                 'expectedToCallValidate' => false,
             ],
             'NotMasterRequest__InvalidController' => [
-                'isMasterRequest' => false,
+                'isMainRequest' => false,
                 'getController' => true,
                 'expectedToCallResolveAsValidator' => false,
                 'expectedToCallValidate' => false,
             ],
-            'IsMasterRequest__ValidController' => [
-                'isMasterRequest' => true,
+            'isMainRequest__ValidController' => [
+                'isMainRequest' => true,
                 'getController' => [],
                 'expectedToCallResolveAsValidator' => true,
                 'expectedToCallValidate' => true,

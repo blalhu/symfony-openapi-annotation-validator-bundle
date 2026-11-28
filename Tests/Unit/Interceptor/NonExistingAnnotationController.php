@@ -2,13 +2,13 @@
 
 namespace Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor;
 
-use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * @NotRegisteredValidatorAnnotation()
  */
-class NonExistingAnnotationController extends Controller
+class NonExistingAnnotationController extends AbstractController
 {
     public function defaultAction(): Response
     {

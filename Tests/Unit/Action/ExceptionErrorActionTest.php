@@ -6,7 +6,9 @@ use Pelso\OpenAPIValidatorBundle\Action\ErrorActionInterface;
 use Pelso\OpenAPIValidatorBundle\Action\ExceptionErrorAction;
 use Pelso\OpenAPIValidatorBundle\Exceptions\ValidationErrorException;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\HttpKernel\Event\FilterControllerEvent;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Event\ControllerEvent;
+use Symfony\Component\HttpKernel\HttpKernelInterface;
 
 class ExceptionErrorActionTest extends TestCase
 {
@@ -24,10 +26,17 @@ class ExceptionErrorActionTest extends TestCase
     {
         $this->expectException(ValidationErrorException::class);
 
+        $event = new ControllerEvent(
+            $this->createMock(HttpKernelInterface::class),
+            function () {},
+            Request::create('/example', 'POST'),
+            HttpKernelInterface::MAIN_REQUEST
+        );
+
         (new ExceptionErrorAction())->triggerAction(
             '',
             new ValidationErrorException(new \Exception()),
-            $this->createMock(FilterControllerEvent::class)
+            $event
         );
     }
 }

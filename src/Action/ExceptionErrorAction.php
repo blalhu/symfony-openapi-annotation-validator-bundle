@@ -3,7 +3,7 @@
 namespace Pelso\OpenAPIValidatorBundle\Action;
 
 use Pelso\OpenAPIValidatorBundle\Exceptions\ValidationErrorException;
-use Symfony\Component\HttpKernel\Event\FilterControllerEvent;
+use Symfony\Component\HttpKernel\Event\ControllerEvent;
 
 class ExceptionErrorAction implements ErrorActionInterface
 {
@@ -14,7 +14,7 @@ class ExceptionErrorAction implements ErrorActionInterface
     public function triggerAction(
         string $formattedErrorMessage,
         ValidationErrorException $exception,
-        FilterControllerEvent $controllerEvent
+        ControllerEvent $controllerEvent
     ): void {
         throw new ValidationErrorException(
             $exception->getPrevious(),

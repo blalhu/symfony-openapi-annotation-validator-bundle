@@ -3,11 +3,11 @@
 namespace Pelso\OpenAPIValidatorBundle\Controller;
 
 use Pelso\OpenAPIValidatorBundle\Exceptions\ValidationErrorException;
-use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
-class BadRequestResponseController extends Controller
+class BadRequestResponseController extends AbstractController
 {
     public function badRequestAction(
         ValidationErrorException $exception,

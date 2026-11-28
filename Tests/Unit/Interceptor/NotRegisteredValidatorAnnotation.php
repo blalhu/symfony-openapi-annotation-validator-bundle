@@ -20,4 +20,9 @@ class NotRegisteredValidatorAnnotation implements ValidatorAnnotationInterface
     {
         return ['not-registered'];
     }
+
+    public function getErrorMessageFormatter(): string
+    {
+        return 'fubar';
+    }
 }

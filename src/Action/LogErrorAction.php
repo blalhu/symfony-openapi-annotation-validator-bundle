@@ -4,7 +4,7 @@ namespace Pelso\OpenAPIValidatorBundle\Action;
 
 use Pelso\OpenAPIValidatorBundle\Exceptions\ValidationErrorException;
 use Psr\Log\LoggerInterface;
-use Symfony\Component\HttpKernel\Event\FilterControllerEvent;
+use Symfony\Component\HttpKernel\Event\ControllerEvent;
 
 class LogErrorAction implements ErrorActionInterface
 {
@@ -19,7 +19,7 @@ class LogErrorAction implements ErrorActionInterface
     public function triggerAction(
         string $formattedErrorMessage,
         ValidationErrorException $exception,
-        FilterControllerEvent $controllerEvent
+        ControllerEvent $controllerEvent
     ): void {
         $this->logger->error(
             $formattedErrorMessage,

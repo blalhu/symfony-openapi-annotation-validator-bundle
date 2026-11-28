@@ -3,10 +3,10 @@
 namespace Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor;
 
 use Pelso\OpenAPIValidatorBundle\Annotation\Validator;
-use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 
-class MethodAnnotationController extends Controller
+class MethodAnnotationController extends AbstractController
 {
     /**
      * @Validator(

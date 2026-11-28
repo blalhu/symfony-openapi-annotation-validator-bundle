@@ -3,7 +3,7 @@
 namespace Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor;
 
 use Pelso\OpenAPIValidatorBundle\Annotation\Validator;
-use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
  *     }
  * )
  */
-class ClassAnnotationController extends Controller
+class ClassAnnotationController extends AbstractController
 {
     public function defaultAction(): Response
     {

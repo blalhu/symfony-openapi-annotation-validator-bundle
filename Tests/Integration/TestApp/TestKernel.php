@@ -51,7 +51,9 @@ class TestKernel extends Kernel
     public function registerContainerConfiguration(LoaderInterface $loader)
     {
         $loader->load(function (ContainerBuilder $containerBuilder) {
-            $containerBuilder->register('logger', $this->loggerClass);
+            $containerBuilder
+                ->register('logger', $this->loggerClass)
+                ->setPublic(true);
             $containerBuilder->loadFromExtension(
                 'framework',
                 [

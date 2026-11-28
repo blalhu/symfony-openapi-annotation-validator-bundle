@@ -6,7 +6,9 @@ use Pelso\OpenAPIValidatorBundle\Action\ErrorActionInterface;
 use Pelso\OpenAPIValidatorBundle\Action\HeaderNoticeErrorAction;
 use Pelso\OpenAPIValidatorBundle\Exceptions\ValidationErrorException;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\HttpKernel\Event\FilterControllerEvent;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Event\ControllerEvent;
+use Symfony\Component\HttpKernel\HttpKernelInterface;
 
 class HeaderNoticeErrorActionTest extends TestCase
 {
@@ -24,7 +26,7 @@ class HeaderNoticeErrorActionTest extends TestCase
 
     public function testHeaderContent(): void
     {
-        $eventMock = $this->createMock(FilterControllerEvent::class);
+        $eventMock = $this->createMock(ControllerEvent::class);
         $eventMock->method('getRequest')->willReturn(new class
         {
             public $headers;

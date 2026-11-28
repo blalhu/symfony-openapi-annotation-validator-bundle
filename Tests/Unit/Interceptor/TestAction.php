@@ -4,7 +4,7 @@ namespace Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor;
 
 use Pelso\OpenAPIValidatorBundle\Action\ErrorActionInterface;
 use Pelso\OpenAPIValidatorBundle\Exceptions\ValidationErrorException;
-use Symfony\Component\HttpKernel\Event\FilterControllerEvent;
+use Symfony\Component\HttpKernel\Event\ControllerEvent;
 
 class TestAction implements ErrorActionInterface
 {
@@ -25,7 +25,7 @@ class TestAction implements ErrorActionInterface
     public function triggerAction(
         string $formattedErrorMessage,
         ValidationErrorException $exception,
-        FilterControllerEvent $controllerEvent
+        ControllerEvent $controllerEvent
     ): void {
         $this->calledServiceNames[] = $this->serviceName;
     }
