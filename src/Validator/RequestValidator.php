@@ -5,9 +5,9 @@ namespace Pelso\OpenAPIValidatorBundle\Validator;
 use League\OpenAPIValidation\PSR7\Exception\NoPath;
 use League\OpenAPIValidation\PSR7\Exception\ValidationFailed;
 use Nyholm\Psr7\Factory\Psr17Factory;
-use Nyholm\Psr7\ServerRequest;
 use Pelso\OpenAPIValidatorBundle\Exceptions\ValidationErrorException;
 use Pelso\OpenAPIValidatorBundle\Provider\OpenAPIProviderInterface;
+use Psr\Http\Message\ServerRequestInterface;
 use Symfony\Bridge\PsrHttpMessage\Factory\PsrHttpFactory;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -34,7 +34,7 @@ class RequestValidator implements RequestValidatorInterface
         return;
     }
 
-    private function symfonyRequestToPsr7Request(Request $symfonyRequest): ServerRequest
+    private function symfonyRequestToPsr7Request(Request $symfonyRequest): ServerRequestInterface
     {
         $psr17Factory = new Psr17Factory();
         return (new PsrHttpFactory(

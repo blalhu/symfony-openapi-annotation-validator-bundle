@@ -127,20 +127,12 @@ class PelsoOpenAPIValidatorBundleExtension extends Extension
      */
     private function getServiceList(array $serviceIds): array
     {
-        return array_combine(
-            array_map(
-                function (string $serviceId): string {
-                    return '@'.$serviceId;
-                },
-                $serviceIds
-            ),
-            array_map(
-                function (string $serviceId) {
-                    return new Reference($serviceId);
-                },
-                $serviceIds
-            )
-        );
+        $services = [];
+        foreach ($serviceIds as $serviceId) {
+            $services['@' . $serviceId] = new Reference($serviceId);
+        }
+
+        return $services;
     }
 
     private function getAliasTarget(string $serviceId): string
