@@ -130,6 +130,7 @@ class BundleConfiguration implements ConfigurationInterface
         return $treeBuilder;
     }
 
+    /** @param array<array<string, mixed>> $array */
     private function arrayFieldUniquenessChecker(
         string $fieldName,
         array $array

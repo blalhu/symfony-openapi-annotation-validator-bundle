@@ -18,6 +18,7 @@ use Symfony\Component\DependencyInjection\Reference;
 
 class PelsoOpenAPIValidatorBundleExtension extends Extension
 {
+    /** @param array<array<string, mixed>> $configs */
     public function load(array $configs, ContainerBuilder $container)
     {
         $configuration = new BundleConfiguration();
@@ -47,6 +48,7 @@ class PelsoOpenAPIValidatorBundleExtension extends Extension
         $container = $this->defineControllerEventResolver($configs, $container);
     }
 
+    /** @param array<string, mixed> $configs */
     private function defineErrorActions(array $configs, ContainerBuilder $container): ContainerBuilder
     {
         $container
@@ -73,6 +75,7 @@ class PelsoOpenAPIValidatorBundleExtension extends Extension
         return $container;
     }
 
+    /** @param array<string, mixed> $configs */
     private function defineRequestInterceptor(array $configs, ContainerBuilder $container): ContainerBuilder
     {
         if ($configs['interceptor'] !== '@' . BundleConfiguration::REQUEST_INTERCEPTOR) {
@@ -103,6 +106,10 @@ class PelsoOpenAPIValidatorBundleExtension extends Extension
         return $container;
     }
 
+    /**
+     * @param string[] $serviceIds
+     * @return array<string, Reference>
+     */
     private function getServiceList(array $serviceIds): array
     {
         return array_combine(
@@ -121,6 +128,7 @@ class PelsoOpenAPIValidatorBundleExtension extends Extension
         );
     }
 
+    /** @param array<string, mixed> $configs */
     private function defineValidator(array $configs, ContainerBuilder $container): ContainerBuilder
     {
         if ($configs['validator'] !== '@' . BundleConfiguration::VALIDATOR) {
@@ -137,6 +145,7 @@ class PelsoOpenAPIValidatorBundleExtension extends Extension
         return $container;
     }
 
+    /** @param array<string, mixed> $configs */
     private function defineProviderCollection(array $configs, ContainerBuilder $container): ContainerBuilder
     {
         if ($configs['definition_provider_collection'] !== '@' . BundleConfiguration::PROVIDER_COLLECTION) {
@@ -170,6 +179,7 @@ class PelsoOpenAPIValidatorBundleExtension extends Extension
         return $container;
     }
 
+    /** @param array<string, mixed> $configs */
     private function defineValidatorProfileResolver(
         array $configs,
         ContainerBuilder $container
@@ -183,6 +193,7 @@ class PelsoOpenAPIValidatorBundleExtension extends Extension
         return $container;
     }
 
+    /** @param array<string, mixed> $configs */
     private function defineControllerEventResolver(
         array $configs,
         ContainerBuilder $container
@@ -197,6 +208,7 @@ class PelsoOpenAPIValidatorBundleExtension extends Extension
         return $container;
     }
 
+    /** @param array<string, mixed> $configs */
     public function defineDefaultFormatter(
         array $configs,
         ContainerBuilder $container

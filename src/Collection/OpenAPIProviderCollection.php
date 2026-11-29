@@ -15,6 +15,11 @@ class OpenAPIProviderCollection implements OpenAPIProviderCollectionInterface
     /** @var OpenAPIProviderInterface[] */
     protected $providers = [];
 
+    /**
+     * @param array<array{name: string, service: OpenAPIProviderInterface}> $providerServiceList
+     * @param array<array{name: string, uri: string}> $yamlURIList
+     * @param array<array{name: string, uri: string}> $jsonURIList
+     */
     public function __construct(
         array $providerServiceList,
         array $yamlURIList,

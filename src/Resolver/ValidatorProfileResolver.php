@@ -9,9 +9,10 @@ use Pelso\OpenAPIValidatorBundle\Exceptions\NonExistingValidatorProfileException
 
 class ValidatorProfileResolver
 {
-    /** @var array $configs */
+    /** @var array<string, mixed> */
     private $configs;
 
+    /** @param array<string, mixed> $configs */
     public function __construct(array $configs)
     {
         $this->configs = $configs;

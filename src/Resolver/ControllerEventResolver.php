@@ -14,9 +14,10 @@ class ControllerEventResolver
     /** @var ValidatorProfileResolver */
     private $validatorProfileResolver;
 
-    /** @var array $validatorAnnotationClasses */
+    /** @var array<class-string<ValidatorAnnotationInterface|ValidatorProfile>> */
     private $validatorAnnotationClasses;
 
+    /** @param array<class-string<ValidatorAnnotationInterface|ValidatorProfile>> $validatorAnnotationClasses */
     public function __construct(
         ValidatorProfileResolver $validatorProfileResolver,
         array $validatorAnnotationClasses

@@ -9,13 +9,14 @@ use Pelso\OpenAPIValidatorBundle\Exceptions\InvalidOpenAPISchemeException;
 
 abstract class AbstractOpenAPIProvider implements OpenAPIProviderInterface
 {
-    /** @var array */
+    /** @var array<array-key, mixed> */
     protected $openAPIArray;
 
     /** @var ValidatorBuilder */
     protected $validatorBuilder;
 
     /**
+     * @param array<array-key, mixed> $openAPIArray
      * @throws TypeErrorException
      * @throws InvalidOpenAPISchemeException
      */

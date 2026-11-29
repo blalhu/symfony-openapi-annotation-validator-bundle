@@ -4,6 +4,10 @@ namespace Pelso\OpenAPIValidatorBundle\Exceptions;
 
 class ValidationErrorException extends \Exception
 {
+    /**
+     * @param string $message
+     * @param int $code
+     */
     public function __construct(
         \Throwable $previous,
         $message = "",
