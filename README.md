@@ -1,3 +1,7 @@
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/8333976cb88b49268ceee334bbedde4e)](https://app.codacy.com/gh/blalhu/symfony-openapi-annotation-validator-bundle/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
+[![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=blalhu_symfony-openapi-annotation-validator-bundle&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=blalhu_symfony-openapi-annotation-validator-bundle)
+[![SymfonyInsight](https://insight.symfony.com/projects/c80b068e-b511-464b-b69a-4346bf4e5f54/mini.svg)](https://insight.symfony.com/projects/c80b068e-b511-464b-b69a-4346bf4e5f54)
+
 
 Installation
 ============
