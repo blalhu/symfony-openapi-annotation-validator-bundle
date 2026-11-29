@@ -152,16 +152,13 @@ class ControllerEventResolverTest extends TestCase
     private function getControllerEventMock(
         AbstractController $controller,
         string $actionName
-    ): HttpKernelInterface {
-        $controllerEvent = $this->createMock(HttpKernelInterface::class);
-        $controllerEvent->method('getRequest')->willReturn(new Request());
-        $controllerEvent->method('isMainRequest')->willReturn(true);
-        $controllerEvent->method('getController')->willReturn([
-            $controller,
-            $actionName
-        ]);
-
-        return $controllerEvent;
+    ): ControllerEvent {
+        return new ControllerEvent(
+            $this->createMock(HttpKernelInterface::class),
+            [$controller, $actionName],
+            Request::create('/example', 'POST'),
+            HttpKernelInterface::MAIN_REQUEST
+        );
     }
 
     public function testNoAnnotation(): void

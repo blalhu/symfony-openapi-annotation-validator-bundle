@@ -5,6 +5,7 @@ namespace Pelso\OpenAPIValidatorBundle\Tests\Unit\Action;
 use Pelso\OpenAPIValidatorBundle\Action\ErrorActionInterface;
 use Pelso\OpenAPIValidatorBundle\Action\HeaderNoticeErrorAction;
 use Pelso\OpenAPIValidatorBundle\Exceptions\ValidationErrorException;
+use Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor\NoAnnotationController;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
@@ -26,29 +27,35 @@ class HeaderNoticeErrorActionTest extends TestCase
 
     public function testHeaderContent(): void
     {
-        $eventMock = $this->createMock(ControllerEvent::class);
-        $eventMock->method('getRequest')->willReturn(new class
-        {
-            public $headers;
-
-            public function __construct()
+        $event = new ControllerEvent(
+            $this->createMock(HttpKernelInterface::class),
+            [new NoAnnotationController(), 'defaultAction'],
+            new class extends Request
             {
-                $this->headers = new class
+                public $headers;
+
+                public function __construct()
                 {
-                    private $headers = [];
+                    parent::__construct();
 
-                    public function set(string $name, string $value)
+                    $this->headers = new class
                     {
-                        $this->headers[$name] = $value;
-                    }
+                        private $headers = [];
 
-                    public function get(string $name): string
-                    {
-                        return $this->headers[$name];
-                    }
-                };
-            }
-        });
+                        public function set(string $name, string $value)
+                        {
+                            $this->headers[$name] = $value;
+                        }
+
+                        public function get(string $name): string
+                        {
+                            return $this->headers[$name];
+                        }
+                    };
+                }
+            },
+            HttpKernelInterface::MAIN_REQUEST
+        );
 
         (new HeaderNoticeErrorAction())->triggerAction(
             self::EXCEPTION_TEXT,
@@ -57,12 +64,12 @@ class HeaderNoticeErrorActionTest extends TestCase
                     '----'
                 )
             ),
-            $eventMock
+            $event
         );
 
         $this->assertEquals(
             self::EXCEPTION_TEXT,
-            $eventMock
+            $event
                 ->getRequest()
                 ->headers
             ->get(HeaderNoticeErrorAction::HEADER_KEY)

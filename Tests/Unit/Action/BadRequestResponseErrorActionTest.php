@@ -5,6 +5,7 @@ namespace Pelso\OpenAPIValidatorBundle\Tests\Unit\Action;
 use Pelso\OpenAPIValidatorBundle\Action\BadRequestResponseErrorAction;
 use Pelso\OpenAPIValidatorBundle\Action\ErrorActionInterface;
 use Pelso\OpenAPIValidatorBundle\Exceptions\ValidationErrorException;
+use Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor\NoAnnotationController;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
@@ -26,7 +27,7 @@ class BadRequestResponseErrorActionTest extends TestCase
     {
 
 
-        $errorController = new Class {
+        $errorController = new class {
             private $called = false;
 
             public function badRequestAction(): void
@@ -40,12 +41,9 @@ class BadRequestResponseErrorActionTest extends TestCase
             }
         };
 
-        $controller = function () {
-        };
-
         $event = new ControllerEvent(
             $this->createMock(HttpKernelInterface::class),
-            $controller,
+            [new NoAnnotationController(), 'defaultAction'],
             Request::create('/example', 'POST'),
             HttpKernelInterface::MAIN_REQUEST
         );
@@ -56,9 +54,7 @@ class BadRequestResponseErrorActionTest extends TestCase
             $event
         );
 
-        $controller();
-
-
+        $event->getController()();
 
         $this->assertTrue($errorController->methodCalled());
     }

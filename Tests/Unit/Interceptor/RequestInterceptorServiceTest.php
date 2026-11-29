@@ -31,6 +31,7 @@ use Pelso\OpenAPIValidatorBundle\Validator\RequestValidator;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
+use Symfony\Component\HttpKernel\HttpKernelInterface;
 
 class RequestInterceptorServiceTest extends TestCase
 {
@@ -56,10 +57,12 @@ class RequestInterceptorServiceTest extends TestCase
         $this->providerCollection->method('get')
             ->willReturn($this->createMock(OpenAPIProviderInterface::class));
 
-        $this->event = $this->createMock(ControllerEvent::class);
-        $this->event->method('getRequest')->willReturn($this->createMock(Request::class));
-        $this->event->method('isMainRequest')->willReturn(true);
-        $this->event->method('getController')->willReturn([]);
+        $this->event = new ControllerEvent(
+            $this->createMock(HttpKernelInterface::class),
+            [new NoAnnotationController(), 'defaultAction'],
+            $this->createMock(Request::class),
+            HttpKernelInterface::MAIN_REQUEST
+        );
     }
 
     public function testInterceptorImplementsInterface()
@@ -130,11 +133,12 @@ class RequestInterceptorServiceTest extends TestCase
             ['@service.name']
         );
 
-
-        $event = $this->createMock(ControllerEvent::class);
-        $event->method('getRequest')->willReturn($this->createMock(Request::class));
-        $event->method('isMainRequest')->willReturn($isMainRequestValue);
-        $event->method('getController')->willReturn($getControllerValue);
+        $event = new ControllerEvent(
+            $this->createMock(HttpKernelInterface::class),
+            $getControllerValue,
+            $this->createMock(Request::class),
+            $isMainRequestValue ? HttpKernelInterface::MAIN_REQUEST : HttpKernelInterface::SUB_REQUEST
+        );
         $interceptor->onKernelController($event);
 
         $this->assertEquals($expectedToCallResolveAsValidator, $resolveAsValidatorCalled);
@@ -146,25 +150,27 @@ class RequestInterceptorServiceTest extends TestCase
         return [
             'NotMasterRequest__ValidController' => [
                 'isMainRequest' => false,
-                'getController' => [],
+                'getController' => [new NoAnnotationController(), 'defaultAction'],
                 'expectedToCallResolveAsValidator' => false,
                 'expectedToCallValidate' => false,
             ],
             'isMainRequest__InvalidController' => [
                 'isMainRequest' => true,
-                'getController' => true,
+                'getController' => function () {
+                },
                 'expectedToCallResolveAsValidator' => false,
                 'expectedToCallValidate' => false,
             ],
             'NotMasterRequest__InvalidController' => [
                 'isMainRequest' => false,
-                'getController' => true,
+                'getController' => function () {
+                },
                 'expectedToCallResolveAsValidator' => false,
                 'expectedToCallValidate' => false,
             ],
             'isMainRequest__ValidController' => [
                 'isMainRequest' => true,
-                'getController' => [],
+                'getController' => [new NoAnnotationController(), 'defaultAction'],
                 'expectedToCallResolveAsValidator' => true,
                 'expectedToCallValidate' => true,
             ],
@@ -348,7 +354,10 @@ class RequestInterceptorServiceTest extends TestCase
             $this->requestValidator,
             $this->providerCollection,
             $this->controllerEventResolver,
-            [ BundleConfiguration::ERROR_MESSAGE_FORMATTER => $this->createMock(ValidationErrorExceptionMessageFormatterInterface::class) ],
+            [
+                BundleConfiguration::ERROR_MESSAGE_FORMATTER => $this
+                    ->createMock(ValidationErrorExceptionMessageFormatterInterface::class)
+            ],
             [
                 '@service.name1' => new TestAction('@service.name1', $calledServiceNames),
                 '@service.name2' => new TestAction('@service.name2', $calledServiceNames),
