@@ -9,7 +9,7 @@ class YAMLFileOpenAPIProviderTest extends TestCase
 {
     private $validYAML;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

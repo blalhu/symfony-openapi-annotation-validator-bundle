@@ -47,8 +47,10 @@ class RequestInterceptorServiceTest extends TestCase
     /** @var ControllerEvent */
     private $event;
 
-    public function setUp()
+    public function setUp(): void
     {
+        parent::setUp();
+
         $this->controllerEventResolver = $this->createMock(ControllerEventResolver::class);
 
         $this->requestValidator = $this->createMock(RequestValidator::class);

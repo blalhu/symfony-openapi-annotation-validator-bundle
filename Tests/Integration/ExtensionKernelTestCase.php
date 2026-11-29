@@ -34,7 +34,7 @@ abstract class ExtensionKernelTestCase extends KernelTestCase
         static::$kernel->boot();
     }
 
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

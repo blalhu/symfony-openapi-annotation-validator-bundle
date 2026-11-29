@@ -49,7 +49,7 @@ class AbstractOpenAPIProviderTest extends TestCase
     /** @var AbstractOpenAPIProvider */
     private $providerClass;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

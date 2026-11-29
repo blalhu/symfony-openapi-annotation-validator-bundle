@@ -32,7 +32,7 @@ class ControllerEventResolverTest extends TestCase
     /** @var array $validatorAnnotationClasses */
     private $validatorAnnotationClasses;
 
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
 

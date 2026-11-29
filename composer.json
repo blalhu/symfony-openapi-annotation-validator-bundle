@@ -14,7 +14,8 @@
     "require-dev": {
         "squizlabs/php_codesniffer": "4.0.4",
         "symfony/dependency-injection": "v5.4.38",
-        "phpunit/phpunit": "^5.7"
+        "phpunit/phpunit": "~8.5.0",
+        "symfony/yaml": "^v5.4.56"
     },
     "license": "MIT",
     "autoload": {

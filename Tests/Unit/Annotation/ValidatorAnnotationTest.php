@@ -12,7 +12,7 @@ class ValidatorAnnotationTest extends TestCase
     /** @var ValidatorAnnotationInterface $annotation */
     private $loadedAnnotation;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

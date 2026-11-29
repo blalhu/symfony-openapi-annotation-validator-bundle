@@ -9,7 +9,7 @@ class JSONFileOpenAPIProviderTest extends TestCase
 {
     private $validJSON;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

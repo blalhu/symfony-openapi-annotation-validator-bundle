@@ -13,7 +13,7 @@ class YAMLOpenAPIProviderTest extends TestCase
     private $invalidYaml;
     private $inValidOpenAPIYaml;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 
