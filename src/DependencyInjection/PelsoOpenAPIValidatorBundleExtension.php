@@ -17,6 +17,8 @@ use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Reference;
 
 /**
+ * @phpstan-import-type ValidatorProfileConfig from ValidatorProfileResolver
+ *
  * @phpstan-type ProcessedConfig array{
  *     interceptor: scalar|null,
  *     validator: scalar|null,
@@ -24,7 +26,7 @@ use Symfony\Component\DependencyInjection\Reference;
  *     openapi_provider_list: array<array{name: scalar, service: scalar}>,
  *     openapi_yaml_list: array<array{name: scalar, uri: scalar}>,
  *     openapi_json_list: array<array{name: scalar, uri: scalar}>,
- *     profiles: array<array<string, mixed>>,
+ *     profiles: array<ValidatorProfileConfig>,
  *     annotations: string[]
  * }
  */
@@ -197,7 +199,7 @@ class PelsoOpenAPIValidatorBundleExtension extends Extension
         return $container;
     }
 
-    /** @param array<string, mixed> $configs */
+    /** @param ProcessedConfig $configs */
     private function defineValidatorProfileResolver(
         array $configs,
         ContainerBuilder $container

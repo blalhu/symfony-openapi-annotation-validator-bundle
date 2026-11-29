@@ -7,12 +7,20 @@ use Pelso\OpenAPIValidatorBundle\Annotation\ValidatorAnnotationInterface;
 use Pelso\OpenAPIValidatorBundle\Annotation\ValidatorProfile;
 use Pelso\OpenAPIValidatorBundle\Exceptions\NonExistingValidatorProfileException;
 
+/**
+ * @phpstan-type ValidatorProfileConfig array{
+ *     profile_name: scalar,
+ *     provider_name: scalar,
+ *     error_message_formatter: scalar|null,
+ *     error_actions: string[]
+ * }
+ */
 class ValidatorProfileResolver
 {
-    /** @var array<string, mixed> */
+    /** @var array{profiles: array<ValidatorProfileConfig>, ...} */
     private $configs;
 
-    /** @param array<string, mixed> $configs */
+    /** @param array{profiles: array<ValidatorProfileConfig>, ...} $configs */
     public function __construct(array $configs)
     {
         $this->configs = $configs;
