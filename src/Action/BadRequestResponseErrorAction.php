@@ -6,7 +6,6 @@ use Pelso\OpenAPIValidatorBundle\Controller\BadRequestResponseController;
 use Pelso\OpenAPIValidatorBundle\Exceptions\ValidationErrorException;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
 
-
 class BadRequestResponseErrorAction implements ErrorActionInterface
 {
     private $badRequestAction;

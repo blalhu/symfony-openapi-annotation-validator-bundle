@@ -25,7 +25,8 @@ class LogErrorActionTest extends TestCase
 
         $event = new ControllerEvent(
             $this->createMock(HttpKernelInterface::class),
-            function () {},
+            function () {
+            },
             Request::create('/example', 'POST'),
             HttpKernelInterface::MAIN_REQUEST
         );
