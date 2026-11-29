@@ -16,12 +16,25 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Reference;
 
+/**
+ * @phpstan-type ProcessedConfig array{
+ *     interceptor: scalar|null,
+ *     validator: scalar|null,
+ *     definition_provider_collection: scalar|null,
+ *     openapi_provider_list: array<array{name: scalar, service: scalar}>,
+ *     openapi_yaml_list: array<array{name: scalar, uri: scalar}>,
+ *     openapi_json_list: array<array{name: scalar, uri: scalar}>,
+ *     profiles: array<array<string, mixed>>,
+ *     annotations: string[]
+ * }
+ */
 class PelsoOpenAPIValidatorBundleExtension extends Extension
 {
     /** @param array<array<string, mixed>> $configs */
     public function load(array $configs, ContainerBuilder $container)
     {
         $configuration = new BundleConfiguration();
+        /** @var ProcessedConfig $configs */
         $configs = $this->processConfiguration($configuration, $configs);
 
         $container->setParameter(
@@ -75,13 +88,13 @@ class PelsoOpenAPIValidatorBundleExtension extends Extension
         return $container;
     }
 
-    /** @param array<string, mixed> $configs */
+    /** @param ProcessedConfig $configs */
     private function defineRequestInterceptor(array $configs, ContainerBuilder $container): ContainerBuilder
     {
         if ($configs['interceptor'] !== '@' . BundleConfiguration::REQUEST_INTERCEPTOR) {
             $container->setAlias(
                 BundleConfiguration::REQUEST_INTERCEPTOR,
-                preg_replace('/^\@/', '', $configs['interceptor'])
+                $this->getAliasTarget((string) $configs['interceptor'])
             );
         } else {
             $container
@@ -128,13 +141,18 @@ class PelsoOpenAPIValidatorBundleExtension extends Extension
         );
     }
 
-    /** @param array<string, mixed> $configs */
+    private function getAliasTarget(string $serviceId): string
+    {
+        return strpos($serviceId, '@') === 0 ? substr_replace($serviceId, '', 0, 1) : $serviceId;
+    }
+
+    /** @param ProcessedConfig $configs */
     private function defineValidator(array $configs, ContainerBuilder $container): ContainerBuilder
     {
         if ($configs['validator'] !== '@' . BundleConfiguration::VALIDATOR) {
             $container->setAlias(
                 BundleConfiguration::VALIDATOR,
-                preg_replace('/^\@/', '', $configs['validator'])
+                $this->getAliasTarget((string) $configs['validator'])
             );
         } else {
             $container
@@ -145,13 +163,13 @@ class PelsoOpenAPIValidatorBundleExtension extends Extension
         return $container;
     }
 
-    /** @param array<string, mixed> $configs */
+    /** @param ProcessedConfig $configs */
     private function defineProviderCollection(array $configs, ContainerBuilder $container): ContainerBuilder
     {
         if ($configs['definition_provider_collection'] !== '@' . BundleConfiguration::PROVIDER_COLLECTION) {
             $container->setAlias(
                 BundleConfiguration::PROVIDER_COLLECTION,
-                preg_replace('/^\@/', '', $configs['definition_provider_collection'])
+                $this->getAliasTarget((string) $configs['definition_provider_collection'])
             );
         } else {
             $container
@@ -162,7 +180,7 @@ class PelsoOpenAPIValidatorBundleExtension extends Extension
                         function (array $serviceDefinition): array {
                             $serviceDefinition['service'] = new Reference(
                                 ltrim(
-                                    $serviceDefinition['service'],
+                                    (string) $serviceDefinition['service'],
                                     '@'
                                 )
                             );
