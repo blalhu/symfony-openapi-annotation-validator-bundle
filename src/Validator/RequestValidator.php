@@ -13,7 +13,6 @@ use Symfony\Component\HttpFoundation\Request;
 
 class RequestValidator implements RequestValidatorInterface
 {
-
     public function validate(
         Request $request,
         OpenAPIProviderInterface $openAPIProvider

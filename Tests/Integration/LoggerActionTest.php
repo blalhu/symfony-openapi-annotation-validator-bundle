@@ -10,7 +10,6 @@ use Symfony\Component\HttpFoundation\Request;
 
 class LoggerActionTest extends ExtensionKernelTestCase
 {
-
     protected static function getLoggerClass(): string
     {
         return LogActionRecordLogger::class;

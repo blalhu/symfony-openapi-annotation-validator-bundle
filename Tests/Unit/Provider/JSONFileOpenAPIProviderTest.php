@@ -13,7 +13,7 @@ class JSONFileOpenAPIProviderTest extends TestCase
     {
         parent::setUp();
 
-        $this->validJSON = __DIR__.'/../resources/valid_openapi.json';
+        $this->validJSON = __DIR__ . '/../resources/valid_openapi.json';
     }
 
     public function testNoException()

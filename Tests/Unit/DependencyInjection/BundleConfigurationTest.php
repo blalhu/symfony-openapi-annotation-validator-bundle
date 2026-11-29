@@ -107,7 +107,9 @@ class BundleConfigurationTest extends TestCase
         ];
 
         $this->expectException(InvalidConfigurationException::class);
-        $this->expectExceptionMessage('Names must be unique across openapi_provider_list, openapi_yaml_list and openapi_json_list.');
+        $this->expectExceptionMessage(
+            'Names must be unique across openapi_provider_list, openapi_yaml_list and openapi_json_list.'
+        );
 
         (new Processor())->processConfiguration(
             new BundleConfiguration(),

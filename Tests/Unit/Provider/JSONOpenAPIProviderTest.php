@@ -17,9 +17,9 @@ class JSONOpenAPIProviderTest extends TestCase
     {
         parent::setUp();
 
-        $this->invalidJSON = file_get_contents(__DIR__.'/../resources/invalid.json');
-        $this->validJSON = file_get_contents(__DIR__.'/../resources/valid_openapi.json');
-        $this->invalidOpenAPIJSON = file_get_contents(__DIR__.'/../resources/invalid_openapi.json');
+        $this->invalidJSON = file_get_contents(__DIR__ . '/../resources/invalid.json');
+        $this->validJSON = file_get_contents(__DIR__ . '/../resources/valid_openapi.json');
+        $this->invalidOpenAPIJSON = file_get_contents(__DIR__ . '/../resources/invalid_openapi.json');
     }
 
     public function testInvalidJson(): void

@@ -9,5 +9,4 @@ use Pelso\OpenAPIValidatorBundle\Annotation\DefaultValidator;
  */
 class DefaultValidatorAnnotationChecker
 {
-
 }

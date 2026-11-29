@@ -1,4 +1,5 @@
 <?php
+
 // TODO: Verify validation receives the exact request and selected provider.
 // TODO: Verify error actions receive the original exception and controller event.
 
@@ -230,7 +231,7 @@ class RequestInterceptorServiceTest extends TestCase
         $this->controllerEventResolver->method('resolveAsValidator')
             ->willReturnCallback(function () use (&$getErrorActionsCalled) {
 
-                return new class($getErrorActionsCalled) implements ValidatorAnnotationInterface
+                return new class ($getErrorActionsCalled) implements ValidatorAnnotationInterface
             {
                     private $getErrorActionsCalled;
 
@@ -320,7 +321,7 @@ class RequestInterceptorServiceTest extends TestCase
         $this->controllerEventResolver->method('resolveAsValidator')
             ->willReturnCallback(function () use ($argumentSettings) {
 
-                return new class($argumentSettings) implements ValidatorAnnotationInterface
+                return new class ($argumentSettings) implements ValidatorAnnotationInterface
             {
                     private $argumentSettings;
 

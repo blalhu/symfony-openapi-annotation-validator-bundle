@@ -38,7 +38,7 @@ class OpenAPIURILoaderTraitTest extends TestCase
     public function testNonExistingFileExtension()
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->mockClass->checkOpen(__DIR__.'/../resources/non_existing_file.some_extension');
+        $this->mockClass->checkOpen(__DIR__ . '/../resources/non_existing_file.some_extension');
     }
 
     /**
@@ -46,7 +46,7 @@ class OpenAPIURILoaderTraitTest extends TestCase
      */
     public function testExistingFileExtension()
     {
-        $content = $this->mockClass->checkOpen(__DIR__.'/../resources/existing_file.some_extension');
+        $content = $this->mockClass->checkOpen(__DIR__ . '/../resources/existing_file.some_extension');
         $this->assertEquals('content_a', $content);
     }
 }

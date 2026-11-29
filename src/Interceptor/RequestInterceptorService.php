@@ -59,7 +59,8 @@ class RequestInterceptorService implements RequestInterceptorInterface
      */
     public function onKernelController(ControllerEvent $ControllerEvent)
     {
-        if ($ControllerEvent->isMainRequest() === false
+        if (
+            $ControllerEvent->isMainRequest() === false
             || is_array($ControllerEvent->getController()) === false
         ) {
             return;

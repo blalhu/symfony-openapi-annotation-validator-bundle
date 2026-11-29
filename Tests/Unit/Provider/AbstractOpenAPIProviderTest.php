@@ -12,7 +12,8 @@ class AbstractOpenAPIProviderTest extends TestCase
         'openapi' => '3.0.0',
         'info' => [
             'title' => 'Sample API',
-            'description' => 'Optional multiline or single-line description in [CommonMark](http://commonmark.org/help/) or HTML.',
+            'description' => 'Optional multiline or single-line description in '
+                . '[CommonMark](http://commonmark.org/help/) or HTML.',
             'version' => '0.1.9',
         ],
         'servers' => [
@@ -61,7 +62,7 @@ class AbstractOpenAPIProviderTest extends TestCase
      */
     private function setProviderClass(): void
     {
-        $this->providerClass = new class(self::OPEN_API_ARRAY) extends AbstractOpenAPIProvider
+        $this->providerClass = new class (self::OPEN_API_ARRAY) extends AbstractOpenAPIProvider
         {
             public function __construct(array $openAPIArray)
             {

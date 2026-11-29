@@ -13,7 +13,7 @@ class YAMLFileOpenAPIProviderTest extends TestCase
     {
         parent::setUp();
 
-        $this->validYAML = __DIR__.'/../resources/valid_openapi.yaml';
+        $this->validYAML = __DIR__ . '/../resources/valid_openapi.yaml';
     }
 
     public function testNoException()

@@ -12,10 +12,10 @@ use Symfony\Component\Config\Definition\ConfigurationInterface;
 
 class BundleConfiguration implements ConfigurationInterface
 {
-    const REQUEST_INTERCEPTOR = 'pelso.openapi_validator_bundle.request_interceptor';
-    const VALIDATOR = 'pelso.openapi_validator_bundle.validator';
-    const PROVIDER_COLLECTION = 'pelso.openapi_validator_bundle.provider_collection';
-    const ERROR_MESSAGE_FORMATTER = 'pelso.openapi_validator_bundle.validation_error_message_formatter.default';
+    public const REQUEST_INTERCEPTOR = 'pelso.openapi_validator_bundle.request_interceptor';
+    public const VALIDATOR = 'pelso.openapi_validator_bundle.validator';
+    public const PROVIDER_COLLECTION = 'pelso.openapi_validator_bundle.provider_collection';
+    public const ERROR_MESSAGE_FORMATTER = 'pelso.openapi_validator_bundle.validation_error_message_formatter.default';
 
     /**
      * @inheritDoc
@@ -41,7 +41,8 @@ class BundleConfiguration implements ConfigurationInterface
         $annotationsNode->validate()
             ->ifTrue(function (array $annotations): bool {
                 foreach ($annotations as $annotation) {
-                    if (is_string($annotation) === false
+                    if (
+                        is_string($annotation) === false
                         || (
                             $annotation !== ValidatorProfile::class
                             && is_a($annotation, ValidatorAnnotationInterface::class, true) === false

@@ -7,7 +7,6 @@ use Symfony\Component\HttpFoundation\Request;
 
 class NoAnnotationTest extends ExtensionKernelTestCase
 {
-
     public function testInvalidCase(): void
     {
         self::bootKernel();

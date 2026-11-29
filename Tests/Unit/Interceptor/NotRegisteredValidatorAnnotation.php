@@ -10,7 +10,6 @@ use Pelso\OpenAPIValidatorBundle\Annotation\ValidatorAnnotationInterface;
  */
 class NotRegisteredValidatorAnnotation implements ValidatorAnnotationInterface
 {
-
     public function getProviderName(): string
     {
         return 'not-registered';

@@ -12,7 +12,6 @@ use Symfony\Component\HttpKernel\HttpKernelInterface;
 
 class ExceptionActionTest extends ExtensionKernelTestCase
 {
-
     protected static function getLoggerClass(): string
     {
         return LogActionRecordLogger::class;

@@ -21,7 +21,6 @@ class OpenAPIProviderCollectionTest extends TestCase
 
         $this->provider = new class implements OpenAPIProviderInterface
         {
-
             public function getArray(): array
             {
                 return [];
@@ -72,9 +71,12 @@ class OpenAPIProviderCollectionTest extends TestCase
     public function testConstructor(): void
     {
         $collection = new OpenAPIProviderCollection(
-            [['name' => 'foo1', 'service' => new YAMLFileOpenAPIProvider(__DIR__.'/../resources/valid_openapi.yaml')]],
-            [['name' => 'foo2', 'uri' => __DIR__.'/../resources/valid_openapi.yaml']],
-            [['name' => 'foo3', 'uri' => __DIR__.'/../resources/valid_openapi.json']]
+            [[
+                'name' => 'foo1',
+                'service' => new YAMLFileOpenAPIProvider(__DIR__ . '/../resources/valid_openapi.yaml'),
+            ]],
+            [['name' => 'foo2', 'uri' => __DIR__ . '/../resources/valid_openapi.yaml']],
+            [['name' => 'foo3', 'uri' => __DIR__ . '/../resources/valid_openapi.json']]
         );
 
         $this->assertEquals(3, count($collection->getAll()));

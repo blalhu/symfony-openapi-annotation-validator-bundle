@@ -10,7 +10,6 @@ use Symfony\Component\HttpFoundation\Response;
 
 class BadRequestResponseControllerTest extends TestCase
 {
-
     public function testResponseFormat()
     {
         $response = (new BadRequestResponseController())

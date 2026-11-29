@@ -17,9 +17,9 @@ class YAMLOpenAPIProviderTest extends TestCase
     {
         parent::setUp();
 
-        $this->invalidYaml = file_get_contents(__DIR__.'/../resources/invalid.yaml');
-        $this->validYaml = file_get_contents(__DIR__.'/../resources/valid_openapi.yaml');
-        $this->inValidOpenAPIYaml = file_get_contents(__DIR__.'/../resources/invalid_openapi.yaml');
+        $this->invalidYaml = file_get_contents(__DIR__ . '/../resources/invalid.yaml');
+        $this->validYaml = file_get_contents(__DIR__ . '/../resources/valid_openapi.yaml');
+        $this->inValidOpenAPIYaml = file_get_contents(__DIR__ . '/../resources/invalid_openapi.yaml');
     }
 
     public function testInvalidYaml(): void

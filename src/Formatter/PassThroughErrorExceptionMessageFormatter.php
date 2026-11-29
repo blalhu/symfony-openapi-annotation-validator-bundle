@@ -7,7 +7,6 @@ use Pelso\OpenAPIValidatorBundle\Formatter\ValidationErrorExceptionMessageFormat
 
 class PassThroughErrorExceptionMessageFormatter implements ValidationErrorExceptionMessageFormatterInterface
 {
-
     public function format(ValidationErrorException $exception): string
     {
         $previous = $exception->getPrevious();

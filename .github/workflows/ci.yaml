@@ -25,7 +25,7 @@ jobs:
         run: vendor/bin/phpunit --testdox
 
   php-cs:
-    name: Code fixer
+    name: Coding standards
     runs-on: ubuntu-latest
 
     steps:
@@ -36,5 +36,5 @@ jobs:
           php-version: 7.2
       - name: Install composer packages
         run: composer install
-      - name: Check for PSR2 compliance
-        run: vendor/bin/phpcbf --standard=PSR2 --ignore=vendor ./
+      - name: Check for PSR-12 compliance
+        run: vendor/bin/phpcs --standard=PSR12 src Tests

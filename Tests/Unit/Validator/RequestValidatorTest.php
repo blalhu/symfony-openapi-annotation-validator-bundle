@@ -12,7 +12,6 @@ use Symfony\Component\HttpFoundation\Request;
 
 class RequestValidatorTest extends TestCase
 {
-
     public function testValidator(): void
     {
         $this->assertEquals(

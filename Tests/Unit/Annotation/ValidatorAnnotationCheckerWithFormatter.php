@@ -16,7 +16,6 @@ use Pelso\OpenAPIValidatorBundle\Annotation\Validator;
  */
 class ValidatorAnnotationCheckerWithFormatter
 {
-
     public function defaultAction()
     {
     }
