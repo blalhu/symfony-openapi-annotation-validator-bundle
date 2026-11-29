@@ -43,7 +43,7 @@ abstract class ExtensionKernelTestCase extends KernelTestCase
         }
 
         $cacheDir = static::createKernel()->getCacheDir();
-        if (!is_dir($cacheDir)) {
+        if (is_dir($cacheDir) === false) {
             return;
         }
 

@@ -59,8 +59,8 @@ class RequestInterceptorService implements RequestInterceptorInterface
      */
     public function onKernelController(ControllerEvent $ControllerEvent)
     {
-        if (!$ControllerEvent->isMainRequest()
-            || !is_array($ControllerEvent->getController())
+        if ($ControllerEvent->isMainRequest() === false
+            || is_array($ControllerEvent->getController()) === false
         ) {
             return;
         }
@@ -81,7 +81,7 @@ class RequestInterceptorService implements RequestInterceptorInterface
             return;
         } catch (ValidationErrorException $exception) {
             foreach ($annotation->getErrorActions() as $errorActionServiceId) {
-                if (!array_key_exists($errorActionServiceId, $this->errorActionServices)) {
+                if (array_key_exists($errorActionServiceId, $this->errorActionServices) === false) {
                     throw new NonExistingErrorActionException();
                 }
                 $this->errorActionServices[$errorActionServiceId]->triggerAction(

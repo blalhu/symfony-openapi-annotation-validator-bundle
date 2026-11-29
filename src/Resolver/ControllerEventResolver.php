@@ -36,7 +36,7 @@ class ControllerEventResolver
         ControllerEvent $event
     ): ValidatorAnnotationInterface {
         $controller = $event->getController();
-        if (!is_array($controller) || !is_object($controller[0])) {
+        if (is_array($controller) === false || is_object($controller[0]) === false) {
             throw new UndeterminableValidatorException();
         }
 

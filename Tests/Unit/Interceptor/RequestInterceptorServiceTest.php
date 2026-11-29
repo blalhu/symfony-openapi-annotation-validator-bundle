@@ -374,7 +374,7 @@ class RequestInterceptorServiceTest extends TestCase
 
         $interceptor->onKernelController($this->event);
 
-        if (!$nonExistingErrorActionException) {
+        if ($nonExistingErrorActionException === false) {
             $this->assertEquals($expectedErrorActions, $calledServiceNames);
         }
     }

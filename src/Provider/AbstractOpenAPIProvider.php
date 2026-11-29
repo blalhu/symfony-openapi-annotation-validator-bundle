@@ -24,7 +24,7 @@ abstract class AbstractOpenAPIProvider implements OpenAPIProviderInterface
     {
         $this->openAPIArray = $openAPIArray;
         $openAPI = new OpenApi($this->openAPIArray);
-        if (!$openAPI->validate()) {
+        if ($openAPI->validate() === false) {
             throw new InvalidOpenAPISchemeException();
         }
 

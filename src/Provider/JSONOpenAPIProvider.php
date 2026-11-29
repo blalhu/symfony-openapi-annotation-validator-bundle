@@ -19,7 +19,7 @@ class JSONOpenAPIProvider extends AbstractOpenAPIProvider implements OpenAPIProv
             throw new ResourceParseError('Cannot parse json content!');
         }
 
-        if (!is_array($openAPIArray)) {
+        if (is_array($openAPIArray) === false) {
             throw new InvalidOpenAPISchemeException();
         }
 

@@ -26,7 +26,7 @@ class YAMLOpenAPIProvider extends AbstractOpenAPIProvider implements OpenAPIProv
             );
         }
 
-        if (!is_array($openAPIArray)) {
+        if (is_array($openAPIArray) === false) {
             throw new InvalidOpenAPISchemeException();
         }
 

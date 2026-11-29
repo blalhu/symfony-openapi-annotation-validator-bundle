@@ -60,7 +60,7 @@ class OpenAPIProviderCollection implements OpenAPIProviderCollectionInterface
 
     public function get(string $name): OpenAPIProviderInterface
     {
-        if (!array_key_exists($name, $this->providers)) {
+        if (array_key_exists($name, $this->providers) === false) {
             throw new NonExistingProviderException();
         }
 

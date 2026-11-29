@@ -41,10 +41,10 @@ class BundleConfiguration implements ConfigurationInterface
         $annotationsNode->validate()
             ->ifTrue(function (array $annotations): bool {
                 foreach ($annotations as $annotation) {
-                    if (!is_string($annotation)
+                    if (is_string($annotation) === false
                         || (
                             $annotation !== ValidatorProfile::class
-                            && !is_a($annotation, ValidatorAnnotationInterface::class, true)
+                            && is_a($annotation, ValidatorAnnotationInterface::class, true) === false
                         )
                     ) {
                         return true;
@@ -101,7 +101,7 @@ class BundleConfiguration implements ConfigurationInterface
             ->cannotBeEmpty()
             ->validate()
             ->ifTrue(function ($value) {
-                return !is_string($value);
+                return is_string($value) === false;
             })
             ->thenInvalid('Each error_action must be a string.')
             ->end();
