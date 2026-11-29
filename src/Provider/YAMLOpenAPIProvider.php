@@ -3,9 +3,8 @@
 namespace Pelso\OpenAPIValidatorBundle\Provider;
 
 use cebe\openapi\exceptions\TypeErrorException;
-use League\OpenAPIValidation\PSR7\ValidatorBuilder;
+use Pelso\OpenAPIValidatorBundle\Exceptions\InvalidOpenAPISchemeException;
 use Pelso\OpenAPIValidatorBundle\Exceptions\ResourceParseError;
-use Pelso\OpenAPIValidatorBundle\Provider\OpenAPIProviderInterface;
 use Symfony\Component\Yaml\Exception\ParseException;
 use Symfony\Component\Yaml\Yaml;
 
@@ -13,16 +12,12 @@ class YAMLOpenAPIProvider extends AbstractOpenAPIProvider implements OpenAPIProv
 {
     /**
      * @param string $openAPIContent
-     * @throws TypeErrorException|\Pelso\OpenAPIValidatorBundle\Exceptions\InvalidOpenAPISchemeException
+     * @throws TypeErrorException|InvalidOpenAPISchemeException|ResourceParseError
      */
     public function __construct(string $openAPIContent)
     {
         try {
-            parent::__construct(
-                Yaml::parse(
-                    $openAPIContent
-                )
-            );
+            $openAPIArray = Yaml::parse($openAPIContent);
         } catch (ParseException $exception) {
             throw new ResourceParseError(
                 'Cannot parse yaml content!',
@@ -30,5 +25,11 @@ class YAMLOpenAPIProvider extends AbstractOpenAPIProvider implements OpenAPIProv
                 $exception
             );
         }
+
+        if (!is_array($openAPIArray)) {
+            throw new InvalidOpenAPISchemeException();
+        }
+
+        parent::__construct($openAPIArray);
     }
 }

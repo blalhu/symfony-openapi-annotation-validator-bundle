@@ -160,7 +160,7 @@ class PelsoOpenAPIValidatorBundleExtension extends Extension
 
                             return $serviceDefinition;
                         },
-                        $container->getParameter('pelso_open_api_validator_bundle.openapi_provider_list')
+                        $configs['openapi_provider_list']
                     )
                 )
                 ->addArgument('%pelso_open_api_validator_bundle.openapi_yaml_list%')

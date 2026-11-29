@@ -10,6 +10,12 @@ class PassThroughErrorExceptionMessageFormatter implements ValidationErrorExcept
 
     public function format(ValidationErrorException $exception): string
     {
-        return $exception->getPrevious()->getMessage();
+        $previous = $exception->getPrevious();
+
+        if ($previous === null) {
+            return $exception->getMessage();
+        }
+
+        return $previous->getMessage();
     }
 }

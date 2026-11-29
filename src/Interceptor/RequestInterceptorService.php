@@ -3,7 +3,6 @@
 namespace Pelso\OpenAPIValidatorBundle\Interceptor;
 
 use Pelso\OpenAPIValidatorBundle\Action\ErrorActionInterface;
-use Pelso\OpenAPIValidatorBundle\Annotation\ValidatorAnnotationInterface;
 use Pelso\OpenAPIValidatorBundle\Collection\OpenAPIProviderCollectionInterface;
 use Pelso\OpenAPIValidatorBundle\Exceptions\NonExistingErrorActionException;
 use Pelso\OpenAPIValidatorBundle\Exceptions\NonExistingValidatorProfileException;
@@ -66,7 +65,6 @@ class RequestInterceptorService implements RequestInterceptorInterface
         }
 
         try {
-            /** @var ValidatorAnnotationInterface|null $annotation */
             $annotation = $this->controllerEventResolver
                 ->resolveAsValidator($ControllerEvent);
         } catch (UndeterminableValidatorException $exception) {
