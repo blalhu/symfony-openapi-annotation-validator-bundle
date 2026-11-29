@@ -17,7 +17,7 @@ class ExceptionErrorAction implements ErrorActionInterface
         ControllerEvent $controllerEvent
     ): void {
         throw new ValidationErrorException(
-            $exception->getPrevious(),
+            $exception->getPrevious() ?? $exception,
             $formattedErrorMessage
         );
     }

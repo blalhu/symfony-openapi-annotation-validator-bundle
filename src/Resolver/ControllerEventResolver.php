@@ -35,11 +35,14 @@ class ControllerEventResolver
     public function resolveAsValidator(
         ControllerEvent $event
     ): ValidatorAnnotationInterface {
-        [$controllerObject, $actionName] = $event->getController();
-        $controllerClassName = get_class($controllerObject);
+        $controller = $event->getController();
+        if (!is_array($controller) || !is_object($controller[0])) {
+            throw new UndeterminableValidatorException();
+        }
 
-        $reflectionClass = new \ReflectionClass($controllerClassName);
-        $reflectionMethod = new \ReflectionMethod($controllerClassName.'::'.$actionName);
+        [$controllerObject, $actionName] = $controller;
+        $reflectionClass = new \ReflectionClass($controllerObject);
+        $reflectionMethod = new \ReflectionMethod($controllerObject, $actionName);
         $reader = new AnnotationReader();
 
         $annotation = null;
