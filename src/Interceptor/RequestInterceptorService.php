@@ -55,6 +55,7 @@ class RequestInterceptorService implements RequestInterceptorInterface
      * @throws \ReflectionException
      * @throws NonExistingErrorActionException
      * @throws NonExistingValidatorProfileException
+     * @return void
      */
     public function onKernelController(ControllerEvent $ControllerEvent)
     {

@@ -8,6 +8,9 @@ interface ValidatorAnnotationInterface
 {
     public function getProviderName(): string;
 
+    /**
+     * @return string[]
+     */
     public function getErrorActions(): array;
 
     public function getErrorMessageFormatter(): string;

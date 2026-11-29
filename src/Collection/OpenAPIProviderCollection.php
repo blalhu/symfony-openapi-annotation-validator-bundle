@@ -12,7 +12,7 @@ use phpDocumentor\Reflection\Types\This;
 
 class OpenAPIProviderCollection implements OpenAPIProviderCollectionInterface
 {
-    /** @var OpenAPIProviderInterface[] */
+    /** @var array<array-key, OpenAPIProviderInterface> */
     protected $providers = [];
 
     /**
@@ -67,6 +67,9 @@ class OpenAPIProviderCollection implements OpenAPIProviderCollectionInterface
         return $this->providers[$name];
     }
 
+    /**
+     * @return array<array-key, OpenAPIProviderInterface>
+     */
     public function getAll(): array
     {
         return $this->providers;

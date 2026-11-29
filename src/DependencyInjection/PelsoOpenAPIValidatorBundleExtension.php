@@ -32,7 +32,10 @@ use Symfony\Component\DependencyInjection\Reference;
  */
 class PelsoOpenAPIValidatorBundleExtension extends Extension
 {
-    /** @param array<array<string, mixed>> $configs */
+    /**
+     * @param array<array<string, mixed>> $configs
+     * @return void
+     */
     public function load(array $configs, ContainerBuilder $container)
     {
         $configuration = new BundleConfiguration();

@@ -32,7 +32,7 @@ abstract class AbstractOpenAPIProvider implements OpenAPIProviderInterface
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      */
     public function getArray(): array
     {

@@ -13,5 +13,8 @@ interface OpenAPIProviderCollectionInterface
 
     public function get(string $name): OpenAPIProviderInterface;
 
+    /**
+     * @return array<array-key, OpenAPIProviderInterface>
+     */
     public function getAll(): array;
 }
