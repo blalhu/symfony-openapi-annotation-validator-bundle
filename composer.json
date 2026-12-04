@@ -9,13 +9,13 @@
         "league/openapi-psr7-validator": "^0.22",
         "symfony/psr-http-message-bridge": "v2.3.1",
         "nyholm/psr7": "1.8.3",
-        "doctrine/annotations": "^2.0"
+        "doctrine/annotations": "^2.0",
+        "symfony/yaml": "^v5.4.56"
     },
     "require-dev": {
         "squizlabs/php_codesniffer": "4.0.4",
         "symfony/dependency-injection": "v5.4.38",
-        "phpunit/phpunit": "~8.5.0",
-        "symfony/yaml": "^v5.4.56"
+        "phpunit/phpunit": "~8.5.0"
     },
     "license": "MIT",
     "autoload": {
