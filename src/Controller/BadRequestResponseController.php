@@ -15,9 +15,15 @@ class BadRequestResponseController extends AbstractController
     ): Response {
         return new JsonResponse(
             [
-                'error_message' => $formattedErrorMessage
+                'type' => 'about:blank',
+                'title' => 'Bad Request',
+                'status' => Response::HTTP_BAD_REQUEST,
+                'detail' => $formattedErrorMessage,
             ],
-            Response::HTTP_BAD_REQUEST
+            Response::HTTP_BAD_REQUEST,
+            [
+                'Content-Type' => 'application/problem+json'
+            ]
         );
     }
 }

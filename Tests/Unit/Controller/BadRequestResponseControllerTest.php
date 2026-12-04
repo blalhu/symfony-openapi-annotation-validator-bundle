@@ -24,7 +24,7 @@ class BadRequestResponseControllerTest extends TestCase
         $this->assertEquals(get_class($response), JsonResponse::class);
         $this->assertEquals(Response::HTTP_BAD_REQUEST, $response->getStatusCode());
         $responseArray = json_decode($response->getContent(), true);
-        $this->assertTrue(array_key_exists('error_message', $responseArray));
-        $this->assertEquals('formatted_error_message', $responseArray['error_message']);
+        $this->assertTrue(array_key_exists('detail', $responseArray));
+        $this->assertEquals('formatted_error_message', $responseArray['detail']);
     }
 }
