@@ -7,10 +7,13 @@ on:
   pull_request:
     branches:
       - main
+  schedule:
+    - cron: '0 6 * * 1'
 
 jobs:
   tests:
     name: Tests
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
 
     steps:
@@ -19,13 +22,29 @@ jobs:
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: 7.2
+          coverage: xdebug
       - name: Install composer packages
         run: composer install
-      - name: Run tests
-        run: vendor/bin/phpunit --testdox
+      - name: Run unit tests and enforce 100% line coverage
+        env:
+          XDEBUG_MODE: coverage
+        run: |
+          vendor/bin/phpunit --testsuite unit --testdox --coverage-clover unit-coverage.xml
+          php -r '
+            $report = simplexml_load_file("unit-coverage.xml");
+            $metrics = $report === false ? null : $report->project->metrics;
+            $total = (int) ($metrics["statements"] ?? 0);
+            $covered = (int) ($metrics["coveredstatements"] ?? 0);
+            printf("Unit line coverage: %d/%d\n", $covered, $total);
+            exit($total > 0 && $covered === $total ? 0 : 1);
+          '
+      - name: Run integration tests
+        if: ${{ !cancelled() }}
+        run: vendor/bin/phpunit --testsuite integration --testdox
 
   php-cs:
     name: Coding standards
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
 
     steps:
@@ -38,3 +57,21 @@ jobs:
         run: composer install
       - name: Check for PSR-12 compliance
         run: vendor/bin/phpcs --standard=PSR12 src Tests
+
+  dependency-security:
+    name: Dependency security
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+      - name: Validate Composer files
+        id: composer-validation
+        run: composer validate --strict
+      - name: Audit locked dependencies
+        if: ${{ !cancelled() && (steps.composer-validation.outcome == 'success' || steps.composer-validation.outcome == 'failure') }}
+        run: composer audit --locked --abandoned=report
