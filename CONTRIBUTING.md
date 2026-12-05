@@ -1,21 +1,39 @@
 Contributing
 ============
 
-Policies to follow
-------------------
+Reporting Bugs and Requesting Features
+--------------------------------------
 
-### Commit messages
+Open a GitHub issue before starting substantial work so we can agree on the scope.
 
-Follow the specifications of [conventionalcommits.org](https://www.conventionalcommits.org/en/v1.0.0/#specification),
-the only change: if there's any issue related to a commit, it should be mentioned on the beginning of the commit message:
+- **Bug reports:** Include your PHP, Symfony, and bundle versions, minimal steps to reproduce the bug, and what you expected to happen versus what happened.
+- **Feature requests:** Describe the problem you want to solve and give a concrete use case.
 
-`[issue_id] <type>[optional scope]: <description>`
+For typos and small documentation fixes, feel free to open a pull request directly.
 
-Where the `issue_id` matches with the following regular: `\#(?<id>\d+)`
+Setting Up the Development Environment
+--------------------------------------
 
-Example for the first issue: `1# feat: initiate project`
+Use the PHP version tested in [CI](.github/workflows/ci.yaml) for your branch (PHP 7.2.5 or later in the 7.2 series on this branch). From the repository root, run:
 
-### Coding standards
+```shell
+composer install
+```
+
+To install dependencies with Docker, run:
+
+```shell
+docker run -it --user=root --volume ./:/home/app/docroot pelso/php-dev-xdebug:7.2 composer install
+```
+
+For optional manual testing in a Symfony app, use the [dev-env repository](https://github.com/blalhu/dev-env__symfony-openapi-annotation-validator-bundle).
+
+Coding Standards
+----------------
+
+Follow PSR-12 in `src` and `Tests`. Use `=== false` for negative boolean checks and PHPDoc for types PHP 7.2 cannot express, such as array element types.
+
+Address findings introduced by your changes in Codacy, SonarCloud, and SymfonyInsight. The README badges link to their reports.
 
 Use PHP_CodeSniffer to check PSR-12 compliance and PHPCBF to apply fixes.
 
@@ -24,35 +42,33 @@ vendor/bin/phpcs --standard=PSR12 src Tests
 vendor/bin/phpcbf --standard=PSR12 src Tests
 ```
 
-or if you don't have php installed:
+To run these commands with Docker:
 
 ```shell
+docker run -it --user=root --volume ./:/home/app/docroot pelso/php-dev-xdebug:7.2 vendor/bin/phpcs --standard=PSR12 src Tests
 docker run -it --user=root --volume ./:/home/app/docroot pelso/php-dev-xdebug:7.2 vendor/bin/phpcbf --standard=PSR12 src Tests
 ```
 
-(or with another container having a composer)
+Running Tests
+-------------
 
-### Tests
-
-Run the unit suite in `Tests/Unit`:
+From the repository root, run the unit suite (`Tests/Unit`) and the Symfony integration suite (`Tests/Integration`).
 
 ```shell
 ./vendor/bin/phpunit --testsuite unit --testdox
+./vendor/bin/phpunit --testsuite integration --testdox
 ```
 
-or if you don't have php installed:
+To run both suites with Docker:
 
 ```shell
 docker run -it --user=root --volume ./:/home/app/docroot pelso/php-dev-xdebug:7.2 ./vendor/bin/phpunit --testsuite unit --testdox
+docker run -it --user=root --volume ./:/home/app/docroot pelso/php-dev-xdebug:7.2 ./vendor/bin/phpunit --testsuite integration --testdox
 ```
 
-(or with another container having a composer)
+### Code Coverage
 
-Framework integration tests go in `Tests/Integration` and use `--testsuite integration`.
-
-### Code coverage
-
-Generate a separate HTML report for each suite.
+CI checks that the PHPUnit unit suite alone achieves 100% line coverage of `src`. To inspect coverage locally, generate separate HTML reports for the two suites.
 
 ```shell
 XDEBUG_MODE=coverage ./vendor/bin/phpunit --testsuite unit --coverage-html test_artifacts/Unit/coverage
@@ -65,3 +81,22 @@ To run either command in Docker:
 docker run -it --user=root --volume ./:/home/app/docroot -e XDEBUG_MODE=coverage pelso/php-dev-xdebug:7.2 ./vendor/bin/phpunit --testsuite unit --coverage-html test_artifacts/Unit/coverage
 docker run -it --user=root --volume ./:/home/app/docroot -e XDEBUG_MODE=coverage pelso/php-dev-xdebug:7.2 ./vendor/bin/phpunit --testsuite integration --coverage-html test_artifacts/Integration/coverage
 ```
+
+Commit Messages
+---------------
+
+Follow the specifications of [conventionalcommits.org](https://www.conventionalcommits.org/en/v1.0.0/#specification),
+the only change: if there's any issue related to a commit, it should be mentioned on the beginning of the commit message:
+
+`[issue_id] <type>[optional scope]: <description>`
+
+Where the `issue_id` matches with the following regular: `\#(?<id>\d+)`
+
+Example for the first issue: `#1 feat: initiate project`
+
+Submitting Pull Requests
+------------------------
+
+Keep each pull request focused on one change. Summarize what changed and why, link the related issue when applicable, and include the results of your tests and checks.
+
+The maintainer reviews every pull request before merging. Reviews happen as time permits.
