@@ -2,47 +2,153 @@
 [![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=blalhu_symfony-openapi-annotation-validator-bundle&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=blalhu_symfony-openapi-annotation-validator-bundle)
 [![SymfonyInsight](https://insight.symfony.com/projects/c80b068e-b511-464b-b69a-4346bf4e5f54/mini.svg)](https://insight.symfony.com/projects/c80b068e-b511-464b-b69a-4346bf4e5f54)
 
+# Symfony OpenAPI Annotation Validator Bundle
 
-Installation
-============
+This Symfony bundle lets you opt into OpenAPI request validation with controller annotations. It intercepts requests before the controller runs and, behind the scenes, delegates validation to [`league/openapi-psr7-validator`](https://github.com/thephpleague/openapi-psr7-validator). This keeps validation logic out of your controllers.
 
-Step 1: Download the Bundle
----------------------------
+## Requirements and Compatibility
 
-Open a command console, enter your project directory and execute the
-following command to download the latest stable version of this bundle:
+This branch targets Symfony 5.4 and is tested in CI on PHP 7.2. Use PHP 7.2.5 or later to satisfy the Symfony dependencies.
 
-```console
-$ composer require <package-name> "~1"
+## Installation
+
+```shell
+composer require pelso/openapi-validator-bundle
 ```
 
-This command requires you to have Composer installed globally, as explained
-in the [installation chapter](https://getcomposer.org/doc/00-intro.md)
-of the Composer documentation.
+If the bundle is missing from `config/bundles.php`, add this entry to the returned array.
 
-Step 2: Enable the Bundle
--------------------------
+```php
+Pelso\OpenAPIValidatorBundle\PelsoOpenAPIValidatorBundle::class => ['all' => true],
+```
 
-Then, enable the bundle by adding it to the list of registered bundles
-in the `app/AppKernel.php` file of your project:
+## Quick Start
+
+Save this minimal definition as `config/openapi.yaml`.
+
+```yaml
+openapi: 3.0.3
+info:
+  title: Example API
+  version: '1.0.0'
+paths:
+  /hello:
+    get:
+      parameters:
+        - name: name
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A greeting
+```
+
+Register it as the `default` provider in `config/packages/pelso_open_api_validator_bundle.yaml`.
+
+```yaml
+pelso_open_api_validator_bundle:
+  openapi_yaml_list:
+    - name: default
+      uri: '%kernel.project_dir%/config/openapi.yaml'
+```
+
+Add `@DefaultValidator` to a controller action. This example uses Symfony annotation routing.
 
 ```php
 <?php
-// app/AppKernel.php
 
-// ...
-class AppKernel extends Kernel
+namespace App\Controller;
+
+use Pelso\OpenAPIValidatorBundle\Annotation\DefaultValidator;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Annotation\Route;
+
+final class HelloController
 {
-    public function registerBundles()
+    /**
+     * @Route("/hello", methods={"GET"})
+     * @DefaultValidator
+     */
+    public function __invoke(Request $request): JsonResponse
     {
-        $bundles = array(
-            // ...
-            new <vendor>\<bundle-name>\<bundle-long-name>(),
-        );
-
-        // ...
+        return new JsonResponse(['hello' => $request->query->get('name')]);
     }
-
-    // ...
 }
 ```
+
+`GET /hello?name=Ada` reaches the controller and returns `{"hello":"Ada"}`. `GET /hello` returns HTTP 400 because `name` is required. `@DefaultValidator` also logs the validation failure.
+
+## Configuration Examples
+
+### Reuse a named profile
+
+Add the following under the existing `pelso_open_api_validator_bundle` key. The profile uses the same spec and keeps the HTTP 400 response and logging.
+
+```yaml
+profiles:
+  - profile_name: public_api
+    provider_name: default
+    error_actions:
+      - '@pelso.openapi_validator_bundle.error_action.bad_request_response'
+      - '@pelso.openapi_validator_bundle.error_action.log'
+```
+
+Replace `@DefaultValidator` with `@ValidatorProfile(profileName="public_api")` and import `Pelso\OpenAPIValidatorBundle\Annotation\ValidatorProfile`. You can apply the profile to individual actions or to the controller class. A method-level validator takes precedence over a class-level validator.
+
+### Use a custom OpenAPI provider
+
+If your application supplies its OpenAPI definition through a service, implement `Pelso\OpenAPIValidatorBundle\Provider\OpenAPIProviderInterface` and register the implementation as a Symfony service. For example, a provider that receives a YAML string can delegate parsing and validator construction to the bundle's `YAMLOpenAPIProvider`.
+
+Add the service under `pelso_open_api_validator_bundle` and set your profile's `provider_name` to `application_spec`.
+
+```yaml
+openapi_provider_list:
+  - name: application_spec
+    service: '@App\OpenApi\ApplicationSpecProvider'
+```
+
+## Validation Errors
+
+The bad request action returns HTTP 400 with `Content-Type: application/problem+json`. Its response includes `type`, `title`, `status`, and `detail`.
+
+### Override the error formatter
+
+To give clients a consistent message, create `src/OpenApi/PublicErrorFormatter.php`.
+
+```php
+<?php
+
+namespace App\OpenApi;
+
+use Pelso\OpenAPIValidatorBundle\Exceptions\ValidationErrorException;
+use Pelso\OpenAPIValidatorBundle\Formatter\ValidationErrorExceptionMessageFormatterInterface;
+
+final class PublicErrorFormatter implements ValidationErrorExceptionMessageFormatterInterface
+{
+    public function format(ValidationErrorException $exception): string
+    {
+        return 'The request does not match the API definition.';
+    }
+}
+```
+
+Register and tag it in `config/services.yaml`.
+
+```yaml
+services:
+  App\OpenApi\PublicErrorFormatter:
+    tags: ['pelso.validation_error_message_formatter']
+```
+
+Add `error_message_formatter: '@App\OpenApi\PublicErrorFormatter'` to the `public_api` profile. The formatter supplies the message used by the profile's error actions, including the response detail and the log message.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for issue reporting, local setup, and pull requests.
+
+## License
+
+[MIT](LICENSE)
