@@ -11,15 +11,15 @@ class TestAction implements ErrorActionInterface
     /** @var string $serviceName */
     private $serviceName;
 
-    /** @var array $calledServiceNames */
-    private $calledServiceNames;
+    /** @var array $calls */
+    private $calls;
 
     public function __construct(
         string $serviceName,
-        array &$calledServiceNames
+        array &$calls
     ) {
         $this->serviceName = $serviceName;
-        $this->calledServiceNames =& $calledServiceNames;
+        $this->calls =& $calls;
     }
 
     public function triggerAction(
@@ -27,6 +27,10 @@ class TestAction implements ErrorActionInterface
         ValidationErrorException $exception,
         ControllerEvent $controllerEvent
     ): void {
-        $this->calledServiceNames[] = $this->serviceName;
+        $this->calls[] = [
+            'service' => $this->serviceName,
+            'exception' => $exception,
+            'event' => $controllerEvent,
+        ];
     }
 }

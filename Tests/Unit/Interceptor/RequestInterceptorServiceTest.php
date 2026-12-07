@@ -1,7 +1,5 @@
 <?php
 
-// TODO: Verify error actions receive the original exception and controller event.
-
 namespace Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor;
 
 use Pelso\OpenAPIValidatorBundle\Action\BadRequestResponseErrorAction;
@@ -351,11 +349,10 @@ class RequestInterceptorServiceTest extends TestCase
                 };
             });
 
-        $this->requestValidator->method('validate')->willReturnCallback(function () {
-            throw new ValidationErrorException(new \Exception());
-        });
+        $exception = new ValidationErrorException(new \Exception());
+        $this->requestValidator->method('validate')->willThrowException($exception);
 
-        $calledServiceNames = [];
+        $calls = [];
         $interceptor = new RequestInterceptorService(
             $this->requestValidator,
             $this->providerCollection,
@@ -365,10 +362,10 @@ class RequestInterceptorServiceTest extends TestCase
                     ->createMock(ValidationErrorExceptionMessageFormatterInterface::class)
             ],
             [
-                '@service.name1' => new TestAction('@service.name1', $calledServiceNames),
-                '@service.name2' => new TestAction('@service.name2', $calledServiceNames),
-                '@service.name3' => new TestAction('@service.name3', $calledServiceNames),
-                '@service.name4' => new TestAction('@service.name4', $calledServiceNames),
+                '@service.name1' => new TestAction('@service.name1', $calls),
+                '@service.name2' => new TestAction('@service.name2', $calls),
+                '@service.name3' => new TestAction('@service.name3', $calls),
+                '@service.name4' => new TestAction('@service.name4', $calls),
             ]
         );
 
@@ -379,7 +376,12 @@ class RequestInterceptorServiceTest extends TestCase
         $interceptor->onKernelController($this->event);
 
         if ($nonExistingErrorActionException === false) {
-            $this->assertEquals($expectedErrorActions, $calledServiceNames);
+            $this->assertSame($expectedErrorActions, array_column($calls, 'service'));
+
+            foreach ($calls as $call) {
+                $this->assertSame($exception, $call['exception']);
+                $this->assertSame($this->event, $call['event']);
+            }
         }
     }
 
