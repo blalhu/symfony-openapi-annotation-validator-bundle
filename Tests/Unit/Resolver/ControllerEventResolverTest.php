@@ -178,4 +178,23 @@ class ControllerEventResolverTest extends TestCase
             )
         );
     }
+
+    public function testNoController(): void
+    {
+        $resolver = new ControllerEventResolver(
+            $this->validatorProfileResolver,
+            $this->validatorAnnotationClasses
+        );
+
+        $this->expectException(UndeterminableValidatorException::class);
+
+        $resolver->resolveAsValidator(
+            new ControllerEvent(
+                $this->createMock(HttpKernelInterface::class),
+                static function (): void{},
+                Request::create('/example', 'POST'),
+                HttpKernelInterface::MAIN_REQUEST
+            )
+        );
+    }
 }
