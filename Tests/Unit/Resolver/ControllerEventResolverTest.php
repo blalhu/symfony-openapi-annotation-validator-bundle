@@ -1,7 +1,5 @@
 <?php
 
-// TODO: Verify missing or unregistered validator annotations throw UndeterminableValidatorException.
-
 namespace Pelso\OpenAPIValidatorBundle\Tests\Unit\Resolver;
 
 use Pelso\OpenAPIValidatorBundle\Annotation\DefaultValidator;
@@ -17,6 +15,7 @@ use Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor\ClassAnnotationControlle
 use Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor\DefaultAnnotationController;
 use Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor\MethodAnnotationController;
 use Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor\NoAnnotationController;
+use Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor\NonExistingAnnotationController;
 use Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor\ProfileAnnotationController;
 use PHPUnit\Framework\TestCase;
 use Respect\Validation\Rules\Control;
@@ -82,6 +81,21 @@ class ControllerEventResolverTest extends TestCase
         $this->assertEquals($validatorClass, get_class($validator));
         $this->assertEquals($providerName, $validator->getProviderName());
         $this->assertEquals($errorActions, $validator->getErrorActions());
+    }
+
+    public function testNonRegisteredAnnotation(): void
+    {
+        $resolver = new ControllerEventResolver(
+            $this->validatorProfileResolver,
+            $this->validatorAnnotationClasses
+        );
+        $this->expectException(UndeterminableValidatorException::class);
+        $resolver->resolveAsValidator(
+            $this->getControllerEventMock(
+                new NonExistingAnnotationController(),
+                'defaultAction'
+            )
+        );
     }
 
     public function annotationDataProvider(): array
