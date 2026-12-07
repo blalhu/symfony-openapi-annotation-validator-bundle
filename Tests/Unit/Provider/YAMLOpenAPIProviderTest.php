@@ -27,10 +27,17 @@ class YAMLOpenAPIProviderTest extends TestCase
         $this->expectException(ResourceParseError::class);
         new YAMLOpenAPIProvider($this->invalidYaml);
     }
+
     public function testInvalidOpenAPIYaml(): void
     {
         $this->expectException(InvalidOpenAPISchemeException::class);
         new YAMLOpenAPIProvider($this->inValidOpenAPIYaml);
+    }
+
+    public function testNonProcessableValidYaml(): void
+    {
+        $this->expectException(InvalidOpenAPISchemeException::class);
+        new YAMLOpenAPIProvider('"a"');
     }
 
     public function testValidYaml(): void

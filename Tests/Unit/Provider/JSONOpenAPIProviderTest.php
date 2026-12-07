@@ -28,6 +28,12 @@ class JSONOpenAPIProviderTest extends TestCase
         new JSONOpenAPIProvider($this->invalidJSON);
     }
 
+    public function testNonProcessableValidJson(): void
+    {
+        $this->expectException(InvalidOpenAPISchemeException::class);
+        new JSONOpenAPIProvider('"a"');
+    }
+
     public function testInvalidOpenAPIJson(): void
     {
         $this->expectException(InvalidOpenAPISchemeException::class);
