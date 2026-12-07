@@ -1,6 +1,5 @@
 <?php
 
-// TODO: Verify validation receives the exact request and selected provider.
 // TODO: Verify error actions receive the original exception and controller event.
 
 namespace Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor;
@@ -211,7 +210,6 @@ class RequestInterceptorServiceTest extends TestCase
 
     /**
      * @param bool $throwValidationErrorException
-     * @param bool $expectedToCallValidate
      * @param bool $expectedGetErrorActionsCalled
      *
      * @return void
@@ -224,9 +222,10 @@ class RequestInterceptorServiceTest extends TestCase
      */
     public function testValidityHandling(
         bool $throwValidationErrorException,
-        bool $expectedToCallValidate,
         bool $expectedGetErrorActionsCalled
     ): void {
+        $provider = $this->createMock(OpenAPIProviderInterface::class);
+        $this->providerCollection = $this->createMock(OpenAPIProviderCollectionInterface::class);
         $getErrorActionsCalled = false;
         $this->controllerEventResolver->method('resolveAsValidator')
             ->willReturnCallback(function () use (&$getErrorActionsCalled) {
@@ -260,16 +259,23 @@ class RequestInterceptorServiceTest extends TestCase
                 };
             });
 
-        $validateCalled = false;
-
         $this->requestValidator->method('validate')
-            ->willReturnCallback(function () use (&$validateCalled, $throwValidationErrorException) {
-                $validateCalled = true;
-
+            ->willReturnCallback(function () use ($throwValidationErrorException) {
                 if ($throwValidationErrorException) {
                     throw new ValidationErrorException(new \Exception());
                 }
             });
+
+        $this->providerCollection->expects($this->once())
+            ->method('get')
+            ->with('providerName')
+            ->willReturn($provider);
+        $this->requestValidator->expects($this->once())
+            ->method('validate')
+            ->with(
+                $this->identicalTo($this->event->getRequest()),
+                $this->identicalTo($provider)
+            );
 
         $interceptor = new RequestInterceptorService(
             $this->requestValidator,
@@ -280,7 +286,6 @@ class RequestInterceptorServiceTest extends TestCase
         );
         $interceptor->onKernelController($this->event);
 
-        $this->assertEquals($expectedToCallValidate, $validateCalled);
         $this->assertEquals($expectedGetErrorActionsCalled, $getErrorActionsCalled);
     }
 
@@ -289,12 +294,10 @@ class RequestInterceptorServiceTest extends TestCase
         return [
             'invalid' => [
                 'throwValidationErrorException' => true,
-                'expectedToCallValidate' => true,
                 'expectedGetErrorActionsCalled' => true,
             ],
             'valid' => [
                 'throwValidationErrorException' => false,
-                'expectedToCallValidate' => true,
                 'expectedGetErrorActionsCalled' => false,
             ],
         ];
