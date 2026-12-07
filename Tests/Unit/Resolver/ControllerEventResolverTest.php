@@ -191,7 +191,8 @@ class ControllerEventResolverTest extends TestCase
         $resolver->resolveAsValidator(
             new ControllerEvent(
                 $this->createMock(HttpKernelInterface::class),
-                static function (): void{},
+                static function (): void {
+                },
                 Request::create('/example', 'POST'),
                 HttpKernelInterface::MAIN_REQUEST
             )
