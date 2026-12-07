@@ -44,6 +44,15 @@ class OpenAPIURILoaderTraitTest extends TestCase
     /**
      * @return void
      */
+    public function testExistingEmptyFileExtension()
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->mockClass->checkOpen(__DIR__ . '/../resources/existing_empty_file.some_extension');
+    }
+
+    /**
+     * @return void
+     */
     public function testExistingFileExtension()
     {
         $content = $this->mockClass->checkOpen(__DIR__ . '/../resources/existing_file.some_extension');
