@@ -98,7 +98,7 @@ class ControllerEventResolverTest extends TestCase
         );
     }
 
-    public function annotationDataProvider(): array
+    public static function annotationDataProvider(): array
     {
         return [
             'classValidator' => [

@@ -77,7 +77,7 @@ class TestKernel extends Kernel
         return __DIR__;
     }
 
-    public function getCacheDir()
+    public function getCacheDir(): string
     {
         return $this->getRootDir()
             . DIRECTORY_SEPARATOR
@@ -94,7 +94,7 @@ class TestKernel extends Kernel
             . 'cache';
     }
 
-    public function getLogDir()
+    public function getLogDir(): string
     {
         return $this->getRootDir()
             . DIRECTORY_SEPARATOR
@@ -111,7 +111,7 @@ class TestKernel extends Kernel
             . 'logs';
     }
 
-    protected function getContainerClass()
+    protected function getContainerClass(): string
     {
         return parent::getContainerClass()
             . '_'

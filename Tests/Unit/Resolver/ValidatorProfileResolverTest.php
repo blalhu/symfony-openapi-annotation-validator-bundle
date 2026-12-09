@@ -49,7 +49,7 @@ class ValidatorProfileResolverTest extends TestCase
         $this->assertEquals(['@action1', '@action2'], $validator->errorActions);
     }
 
-    public function profileDataProvider(): array
+    public static function profileDataProvider(): array
     {
         return [[[
             'profiles' => [[

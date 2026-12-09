@@ -35,7 +35,7 @@ class BundleConfigurationTest extends TestCase
         );
     }
 
-    public function invalidErrorActions(): array
+    public static function invalidErrorActions(): array
     {
         return [
             'integer' => [123],
@@ -156,7 +156,7 @@ class BundleConfigurationTest extends TestCase
         );
     }
 
-    public function invalidAnnotationDataProvider(): array
+    public static function invalidAnnotationDataProvider(): array
     {
         return [
             [null],
@@ -184,7 +184,7 @@ class BundleConfigurationTest extends TestCase
         $this->assertTrue(true);
     }
 
-    public function validAnnotationDataProvider(): array
+    public static function validAnnotationDataProvider(): array
     {
         return [
             [DefaultValidator::class],

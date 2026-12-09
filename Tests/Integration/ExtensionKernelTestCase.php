@@ -6,6 +6,7 @@ use Pelso\OpenAPIValidatorBundle\Tests\Integration\TestApp\TestKernel;
 use Psr\Log\NullLogger;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\HttpKernel\KernelInterface;
 
 abstract class ExtensionKernelTestCase extends KernelTestCase
 {
@@ -23,15 +24,13 @@ abstract class ExtensionKernelTestCase extends KernelTestCase
         return TestKernel::class;
     }
 
-    protected static function bootKernel(
-        array $options = []
-    ) {
-        static::ensureKernelShutdown();
+    protected static function createKernel(array $options = []): KernelInterface
+    {
+        $kernel = parent::createKernel($options);
+        $kernel->setExtensionConfig(static::getExtensionConfig());
+        $kernel->setLoggerClass(static::getLoggerClass());
 
-        static::$kernel = static::createKernel($options);
-        static::$kernel->setExtensionConfig(static::getExtensionConfig());
-        static::$kernel->setLoggerClass(static::getLoggerClass());
-        static::$kernel->boot();
+        return $kernel;
     }
 
     protected function setUp(): void

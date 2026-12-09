@@ -8,7 +8,7 @@ This Symfony bundle lets you opt into OpenAPI request validation with controller
 
 ## Requirements and Compatibility
 
-This branch targets Symfony 5.4 and is tested in CI on PHP 7.2. Use PHP 7.2.5 or later to satisfy the Symfony dependencies.
+This branch targets Symfony 6.4 and requires PHP 8.1 or later. CI tests on PHP 8.1.
 
 ## Installation
 

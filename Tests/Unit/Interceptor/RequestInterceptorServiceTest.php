@@ -145,32 +145,32 @@ class RequestInterceptorServiceTest extends TestCase
         $this->assertEquals($expectedToCallValidate, $validateCalled);
     }
 
-    public function requestContextCheckingDataProvider(): array
+    public static function requestContextCheckingDataProvider(): array
     {
         return [
             'NotMasterRequest__ValidController' => [
-                'isMainRequest' => false,
-                'getController' => [new NoAnnotationController(), 'defaultAction'],
+                'isMainRequestValue' => false,
+                'getControllerValue' => [new NoAnnotationController(), 'defaultAction'],
                 'expectedToCallResolveAsValidator' => false,
                 'expectedToCallValidate' => false,
             ],
             'isMainRequest__InvalidController' => [
-                'isMainRequest' => true,
-                'getController' => function () {
+                'isMainRequestValue' => true,
+                'getControllerValue' => function () {
                 },
                 'expectedToCallResolveAsValidator' => false,
                 'expectedToCallValidate' => false,
             ],
             'NotMasterRequest__InvalidController' => [
-                'isMainRequest' => false,
-                'getController' => function () {
+                'isMainRequestValue' => false,
+                'getControllerValue' => function () {
                 },
                 'expectedToCallResolveAsValidator' => false,
                 'expectedToCallValidate' => false,
             ],
             'isMainRequest__ValidController' => [
-                'isMainRequest' => true,
-                'getController' => [new NoAnnotationController(), 'defaultAction'],
+                'isMainRequestValue' => true,
+                'getControllerValue' => [new NoAnnotationController(), 'defaultAction'],
                 'expectedToCallResolveAsValidator' => true,
                 'expectedToCallValidate' => true,
             ],
@@ -287,7 +287,7 @@ class RequestInterceptorServiceTest extends TestCase
         $this->assertEquals($expectedGetErrorActionsCalled, $getErrorActionsCalled);
     }
 
-    public function validityHandlingDataProvider(): array
+    public static function validityHandlingDataProvider(): array
     {
         return [
             'invalid' => [
@@ -385,18 +385,18 @@ class RequestInterceptorServiceTest extends TestCase
         }
     }
 
-    public function actionTriggeringDataProvider(): array
+    public static function actionTriggeringDataProvider(): array
     {
         return [
             'correctSelection' => [
                 'argumentSettings' => ['@service.name2', '@service.name3'],
                 'expectedErrorActions' => ['@service.name2', '@service.name3'],
-                'expectedNonExistingErrorActionException' => false,
+                'nonExistingErrorActionException' => false,
             ],
             'NonExistingErrorActionException' => [
                 'argumentSettings' => ['@service.name2', '@service.name_non_existing'],
                 'expectedErrorActions' => [],
-                'expectedNonExistingErrorActionException' => true,
+                'nonExistingErrorActionException' => true,
             ],
         ];
     }
