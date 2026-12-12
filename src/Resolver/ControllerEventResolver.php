@@ -40,6 +40,7 @@ class ControllerEventResolver
             throw new UndeterminableValidatorException();
         }
 
+        /** @var string $actionName */
         [$controllerObject, $actionName] = $controller;
         $reflectionClass = new \ReflectionClass($controllerObject);
         $reflectionMethod = new \ReflectionMethod($controllerObject, $actionName);

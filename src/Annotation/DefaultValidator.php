@@ -15,7 +15,7 @@ final class DefaultValidator implements ValidatorAnnotationInterface
 {
     use ValidatorAnnotationErrorActionTrait;
 
-    /** @var array */
+    /** @var string[] */
     private $errorActions;
 
     public function __construct()

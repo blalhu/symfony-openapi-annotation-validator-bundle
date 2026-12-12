@@ -17,7 +17,7 @@ final class Validator implements ValidatorAnnotationInterface
     /** @var string */
     public $providerName;
 
-    /** @var array */
+    /** @var string[] */
     public $errorActions;
 
     /** @var string */

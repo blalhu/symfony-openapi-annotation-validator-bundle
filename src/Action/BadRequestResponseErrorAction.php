@@ -8,6 +8,7 @@ use Symfony\Component\HttpKernel\Event\ControllerEvent;
 
 class BadRequestResponseErrorAction implements ErrorActionInterface
 {
+    /** @var callable $badRequestAction */
     private $badRequestAction;
 
     public function __construct(callable $badRequestAction = null)

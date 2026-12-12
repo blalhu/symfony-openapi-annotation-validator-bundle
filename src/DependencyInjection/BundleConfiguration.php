@@ -62,7 +62,7 @@ class BundleConfiguration implements ConfigurationInterface
         $providerFields->scalarNode('name')->isRequired()->cannotBeEmpty();
         $providerFields->scalarNode('service')->isRequired()->cannotBeEmpty();
         $providerList->validate()
-            ->ifTrue(function ($value): bool {
+            ->ifTrue(function (array $value): bool {
                 return $this->arrayFieldUniquenessChecker('name', $value);
             })
             ->thenInvalid('Each openapi_provider_list.[].name must be unique.')
@@ -73,7 +73,7 @@ class BundleConfiguration implements ConfigurationInterface
         $yamlFields->scalarNode('name')->isRequired()->cannotBeEmpty();
         $yamlFields->scalarNode('uri')->isRequired()->cannotBeEmpty();
         $yamlList->validate()
-            ->ifTrue(function ($value): bool {
+            ->ifTrue(function (array $value): bool {
                 return $this->arrayFieldUniquenessChecker('name', $value);
             })
             ->thenInvalid('Each openapi_yaml_list.[].name must be unique.')
@@ -84,7 +84,7 @@ class BundleConfiguration implements ConfigurationInterface
         $jsonFields->scalarNode('name')->isRequired()->cannotBeEmpty();
         $jsonFields->scalarNode('uri')->isRequired()->cannotBeEmpty();
         $jsonList->validate()
-            ->ifTrue(function ($value): bool {
+            ->ifTrue(function (array $value): bool {
                 return $this->arrayFieldUniquenessChecker('name', $value);
             })
             ->thenInvalid('Each openapi_json_list.[].name must be unique.')
@@ -108,7 +108,7 @@ class BundleConfiguration implements ConfigurationInterface
             ->end();
 
         $profiles->validate()
-            ->ifTrue(function ($value): bool {
+            ->ifTrue(function (array $value): bool {
                 return $this->arrayFieldUniquenessChecker('profile_name', $value);
             })
             ->thenInvalid('Each profile_name must be unique.')
@@ -116,14 +116,14 @@ class BundleConfiguration implements ConfigurationInterface
 
         $rootNode->validate()
             ->ifTrue(function (array $config): bool {
-                return $this->arrayFieldUniquenessChecker(
-                    'name',
-                    array_merge(
-                        $config['openapi_provider_list'],
-                        $config['openapi_yaml_list'],
-                        $config['openapi_json_list']
-                    )
-                );
+                /** @var array<array<string, mixed>> $providerList */
+                $providerList = $config['openapi_provider_list'];
+                /** @var array<array<string, mixed>> $yamlList */
+                $yamlList = $config['openapi_yaml_list'];
+                /** @var array<array<string, mixed>> $jsonList */
+                $jsonList = $config['openapi_json_list'];
+
+                return $this->arrayFieldUniquenessChecker('name', array_merge($providerList, $yamlList, $jsonList));
             })
             ->thenInvalid('Names must be unique across openapi_provider_list, openapi_yaml_list and openapi_json_list.')
             ->end();
