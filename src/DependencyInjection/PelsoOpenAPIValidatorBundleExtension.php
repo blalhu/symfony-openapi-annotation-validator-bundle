@@ -140,7 +140,7 @@ class PelsoOpenAPIValidatorBundleExtension extends Extension
 
     private function getAliasTarget(string $serviceId): string
     {
-        return str_starts_with($serviceId, '@') ? substr_replace($serviceId, '', 0, 1) : $serviceId;
+        return str_starts_with($serviceId, '@') === true ? substr_replace($serviceId, '', 0, 1) : $serviceId;
     }
 
     /** @param ProcessedConfig $configs */
