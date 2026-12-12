@@ -63,6 +63,7 @@ class BundleConfiguration implements ConfigurationInterface
         $providerFields->scalarNode('service')->isRequired()->cannotBeEmpty();
         $providerList->validate()
             ->ifTrue(function (array $value): bool {
+                /** @var array<array<string, mixed>> $value */
                 return $this->arrayFieldUniquenessChecker('name', $value);
             })
             ->thenInvalid('Each openapi_provider_list.[].name must be unique.')
@@ -74,6 +75,7 @@ class BundleConfiguration implements ConfigurationInterface
         $yamlFields->scalarNode('uri')->isRequired()->cannotBeEmpty();
         $yamlList->validate()
             ->ifTrue(function (array $value): bool {
+                /** @var array<array<string, mixed>> $value */
                 return $this->arrayFieldUniquenessChecker('name', $value);
             })
             ->thenInvalid('Each openapi_yaml_list.[].name must be unique.')
@@ -85,6 +87,7 @@ class BundleConfiguration implements ConfigurationInterface
         $jsonFields->scalarNode('uri')->isRequired()->cannotBeEmpty();
         $jsonList->validate()
             ->ifTrue(function (array $value): bool {
+                /** @var array<array<string, mixed>> $value */
                 return $this->arrayFieldUniquenessChecker('name', $value);
             })
             ->thenInvalid('Each openapi_json_list.[].name must be unique.')
@@ -109,6 +112,7 @@ class BundleConfiguration implements ConfigurationInterface
 
         $profiles->validate()
             ->ifTrue(function (array $value): bool {
+                /** @var array<array<string, mixed>> $value */
                 return $this->arrayFieldUniquenessChecker('profile_name', $value);
             })
             ->thenInvalid('Each profile_name must be unique.')
