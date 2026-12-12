@@ -29,7 +29,7 @@ class HeaderNoticeErrorActionTest extends TestCase
     public function testHeaderContent(): void
     {
         $event = new ControllerEvent(
-            $this->createMock(HttpKernelInterface::class),
+            $this->createStub(HttpKernelInterface::class),
             [new NoAnnotationController(), 'defaultAction'],
             new class extends Request
             {

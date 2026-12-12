@@ -15,7 +15,7 @@ class LogErrorActionTest extends TestCase
 {
     public function testImplementation(): void
     {
-        $logger = $this->createMock(LoggerInterface::class);
+        $logger = $this->createStub(LoggerInterface::class);
         $this->assertTrue(
             in_array(
                 ErrorActionInterface::class,
@@ -24,7 +24,7 @@ class LogErrorActionTest extends TestCase
         );
 
         $event = new ControllerEvent(
-            $this->createMock(HttpKernelInterface::class),
+            $this->createStub(HttpKernelInterface::class),
             function () {
             },
             Request::create('/example', 'POST'),

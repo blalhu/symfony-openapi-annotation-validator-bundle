@@ -38,7 +38,7 @@ class ControllerEventResolverTest extends TestCase
         parent::setUp();
 
         $this->validatorProfileResolver = $this
-            ->createMock(ValidatorProfileResolver::class);
+            ->createStub(ValidatorProfileResolver::class);
         $this->validatorAnnotationClasses = [
             DefaultValidator::class,
             Validator::class,
@@ -169,7 +169,7 @@ class ControllerEventResolverTest extends TestCase
         string $actionName
     ): ControllerEvent {
         return new ControllerEvent(
-            $this->createMock(HttpKernelInterface::class),
+            $this->createStub(HttpKernelInterface::class),
             [$controller, $actionName],
             Request::create('/example', 'POST'),
             HttpKernelInterface::MAIN_REQUEST
@@ -204,7 +204,7 @@ class ControllerEventResolverTest extends TestCase
 
         $resolver->resolveAsValidator(
             new ControllerEvent(
-                $this->createMock(HttpKernelInterface::class),
+                $this->createStub(HttpKernelInterface::class),
                 static function (): void {
                 },
                 Request::create('/example', 'POST'),

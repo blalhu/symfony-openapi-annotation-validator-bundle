@@ -27,7 +27,7 @@ class ExceptionErrorActionTest extends TestCase
         $this->expectException(ValidationErrorException::class);
 
         $event = new ControllerEvent(
-            $this->createMock(HttpKernelInterface::class),
+            $this->createStub(HttpKernelInterface::class),
             function () {
             },
             Request::create('/example', 'POST'),

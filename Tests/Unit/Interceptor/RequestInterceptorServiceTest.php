@@ -50,18 +50,18 @@ class RequestInterceptorServiceTest extends TestCase
     {
         parent::setUp();
 
-        $this->controllerEventResolver = $this->createMock(ControllerEventResolver::class);
+        $this->controllerEventResolver = $this->createStub(ControllerEventResolver::class);
 
-        $this->requestValidator = $this->createMock(RequestValidator::class);
+        $this->requestValidator = $this->createStub(RequestValidator::class);
 
-        $this->providerCollection = $this->createMock(OpenAPIProviderCollectionInterface::class);
+        $this->providerCollection = $this->createStub(OpenAPIProviderCollectionInterface::class);
         $this->providerCollection->method('get')
-            ->willReturn($this->createMock(OpenAPIProviderInterface::class));
+            ->willReturn($this->createStub(OpenAPIProviderInterface::class));
 
         $this->event = new ControllerEvent(
-            $this->createMock(HttpKernelInterface::class),
+            $this->createStub(HttpKernelInterface::class),
             [new NoAnnotationController(), 'defaultAction'],
-            $this->createMock(Request::class),
+            $this->createStub(Request::class),
             HttpKernelInterface::MAIN_REQUEST
         );
     }
@@ -134,9 +134,9 @@ class RequestInterceptorServiceTest extends TestCase
         );
 
         $event = new ControllerEvent(
-            $this->createMock(HttpKernelInterface::class),
+            $this->createStub(HttpKernelInterface::class),
             $getControllerValue,
-            $this->createMock(Request::class),
+            $this->createStub(Request::class),
             $isMainRequestValue ? HttpKernelInterface::MAIN_REQUEST : HttpKernelInterface::SUB_REQUEST
         );
         $interceptor->onKernelController($event);
@@ -221,8 +221,9 @@ class RequestInterceptorServiceTest extends TestCase
         bool $throwValidationErrorException,
         bool $expectedGetErrorActionsCalled
     ): void {
-        $provider = $this->createMock(OpenAPIProviderInterface::class);
-        $this->providerCollection = $this->createMock(OpenAPIProviderCollectionInterface::class);
+        $provider = $this->createStub(OpenAPIProviderInterface::class);
+        $requestValidator = $this->createMock(RequestValidator::class);
+        $providerCollection = $this->createMock(OpenAPIProviderCollectionInterface::class);
         $getErrorActionsCalled = false;
         $this->controllerEventResolver->method('resolveAsValidator')
             ->willReturnCallback(function () use (&$getErrorActionsCalled) {
@@ -256,18 +257,18 @@ class RequestInterceptorServiceTest extends TestCase
                 };
             });
 
-        $this->requestValidator->method('validate')
+        $requestValidator->method('validate')
             ->willReturnCallback(function () use ($throwValidationErrorException) {
                 if ($throwValidationErrorException) {
                     throw new ValidationErrorException(new \Exception());
                 }
             });
 
-        $this->providerCollection->expects($this->once())
+        $providerCollection->expects($this->once())
             ->method('get')
             ->with('providerName')
             ->willReturn($provider);
-        $this->requestValidator->expects($this->once())
+        $requestValidator->expects($this->once())
             ->method('validate')
             ->with(
                 $this->identicalTo($this->event->getRequest()),
@@ -275,8 +276,8 @@ class RequestInterceptorServiceTest extends TestCase
             );
 
         $interceptor = new RequestInterceptorService(
-            $this->requestValidator,
-            $this->providerCollection,
+            $requestValidator,
+            $providerCollection,
             $this->controllerEventResolver,
             [ BundleConfiguration::ERROR_MESSAGE_FORMATTER => BundleConfiguration::ERROR_MESSAGE_FORMATTER ],
             ['@service.name']
@@ -357,7 +358,7 @@ class RequestInterceptorServiceTest extends TestCase
             $this->controllerEventResolver,
             [
                 BundleConfiguration::ERROR_MESSAGE_FORMATTER => $this
-                    ->createMock(ValidationErrorExceptionMessageFormatterInterface::class)
+                    ->createStub(ValidationErrorExceptionMessageFormatterInterface::class)
             ],
             [
                 '@service.name1' => new TestAction('@service.name1', $calls),

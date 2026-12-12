@@ -35,7 +35,7 @@ class RequestValidatorTest extends TestCase
 
     public function testNoPathMatch(): void
     {
-        $provider = $this->createMock(AbstractOpenAPIProvider::class);
+        $provider = $this->createStub(AbstractOpenAPIProvider::class);
         $provider->method('getValidatorBuilder')
             ->willThrowException(new NoPath());
         try {
@@ -54,7 +54,7 @@ class RequestValidatorTest extends TestCase
     {
         $this->expectException(ValidationErrorException::class);
 
-        $provider = $this->createMock(AbstractOpenAPIProvider::class);
+        $provider = $this->createStub(AbstractOpenAPIProvider::class);
         $provider->method('getValidatorBuilder')
             ->willThrowException(new ValidationFailed());
         (new RequestValidator())->validate(

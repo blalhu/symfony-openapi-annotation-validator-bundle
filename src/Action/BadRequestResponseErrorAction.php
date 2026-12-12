@@ -11,7 +11,7 @@ class BadRequestResponseErrorAction implements ErrorActionInterface
     /** @var callable $badRequestAction */
     private $badRequestAction;
 
-    public function __construct(callable $badRequestAction = null)
+    public function __construct(?callable $badRequestAction = null)
     {
         if (null === $badRequestAction) {
             $badRequestAction = [new BadRequestResponseController(), 'badRequestAction'];

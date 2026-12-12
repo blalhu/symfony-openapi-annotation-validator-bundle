@@ -36,7 +36,7 @@ class PelsoOpenAPIValidatorBundleExtension extends Extension
      * @param array<array<string, mixed>> $configs
      * @return void
      */
-    public function load(array $configs, ContainerBuilder $container)
+    public function load(array $configs, ContainerBuilder $container): void
     {
         $configuration = new BundleConfiguration();
         /** @var ProcessedConfig $configs */

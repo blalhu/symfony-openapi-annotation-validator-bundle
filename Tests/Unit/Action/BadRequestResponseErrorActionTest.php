@@ -42,7 +42,7 @@ class BadRequestResponseErrorActionTest extends TestCase
         };
 
         $event = new ControllerEvent(
-            $this->createMock(HttpKernelInterface::class),
+            $this->createStub(HttpKernelInterface::class),
             [new NoAnnotationController(), 'defaultAction'],
             Request::create('/example', 'POST'),
             HttpKernelInterface::MAIN_REQUEST
