@@ -6,15 +6,14 @@ use Pelso\OpenAPIValidatorBundle\Annotation\DefaultValidator;
 use Pelso\OpenAPIValidatorBundle\Annotation\Validator;
 use Pelso\OpenAPIValidatorBundle\Annotation\ValidatorProfile;
 use Pelso\OpenAPIValidatorBundle\DependencyInjection\BundleConfiguration;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\Config\Definition\Processor;
 
 class BundleConfigurationTest extends TestCase
 {
-    /**
-     * @dataProvider invalidErrorActions
-     */
+    #[DataProvider('invalidErrorActions')]
     public function testErrorActionTypeValidator($value): void
     {
         $this->expectException(InvalidConfigurationException::class);
@@ -142,9 +141,8 @@ class BundleConfigurationTest extends TestCase
      * @param $annotation
      *
      * @return void
-     *
-     * @dataProvider invalidAnnotationDataProvider
      */
+    #[DataProvider('invalidAnnotationDataProvider')]
     public function testInvalidAnnotations($annotation): void
     {
         $this->expectException(InvalidConfigurationException::class);
@@ -171,9 +169,8 @@ class BundleConfigurationTest extends TestCase
      * @param $annotation
      *
      * @return void
-     *
-     * @dataProvider validAnnotationDataProvider
      */
+    #[DataProvider('validAnnotationDataProvider')]
     public function testValidAnnotations($annotation): void
     {
         (new Processor())->processConfiguration(

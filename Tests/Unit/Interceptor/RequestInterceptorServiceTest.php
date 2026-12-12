@@ -26,6 +26,7 @@ use Pelso\OpenAPIValidatorBundle\Provider\OpenAPIProviderInterface;
 use Pelso\OpenAPIValidatorBundle\Resolver\ControllerEventResolver;
 use Pelso\OpenAPIValidatorBundle\Resolver\ValidatorProfileResolver;
 use Pelso\OpenAPIValidatorBundle\Validator\RequestValidator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
@@ -86,9 +87,8 @@ class RequestInterceptorServiceTest extends TestCase
      * @throws NonExistingErrorActionException
      * @throws NonExistingValidatorProfileException
      * @throws \ReflectionException
-     *
-     * @dataProvider requestContextCheckingDataProvider
      */
+    #[DataProvider('requestContextCheckingDataProvider')]
     public function testRequestContextChecking(
         bool $isMainRequestValue,
         $getControllerValue,
@@ -215,9 +215,8 @@ class RequestInterceptorServiceTest extends TestCase
      * @throws NonExistingErrorActionException
      * @throws NonExistingValidatorProfileException
      * @throws \ReflectionException
-     *
-     * @dataProvider validityHandlingDataProvider
      */
+    #[DataProvider('validityHandlingDataProvider')]
     public function testValidityHandling(
         bool $throwValidationErrorException,
         bool $expectedGetErrorActionsCalled
@@ -311,9 +310,8 @@ class RequestInterceptorServiceTest extends TestCase
      * @throws NonExistingErrorActionException
      * @throws NonExistingValidatorProfileException
      * @throws \ReflectionException
-     *
-     * @dataProvider actionTriggeringDataProvider
      */
+    #[DataProvider('actionTriggeringDataProvider')]
     public function testActionTriggering(
         array $argumentSettings,
         array $expectedErrorActions,

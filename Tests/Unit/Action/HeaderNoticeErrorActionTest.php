@@ -10,6 +10,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
+use Symfony\Component\HttpFoundation\HeaderBag;
 
 class HeaderNoticeErrorActionTest extends TestCase
 {
@@ -32,24 +33,24 @@ class HeaderNoticeErrorActionTest extends TestCase
             [new NoAnnotationController(), 'defaultAction'],
             new class extends Request
             {
-                public $headers;
+                public HeaderBag $headers;
 
                 public function __construct()
                 {
                     parent::__construct();
 
-                    $this->headers = new class
+                    $this->headers = new class extends HeaderBag
                     {
-                        private $headers = [];
+                        protected array $headers = [];
 
-                        public function set(string $name, string $value)
+                        public function set(string $key, string|null|array $values, ?bool $replace = null): void
                         {
-                            $this->headers[$name] = $value;
+                            $this->headers[$key] = $values;
                         }
 
-                        public function get(string $name): string
+                        public function get(string $key, ?string $default = null): string
                         {
-                            return $this->headers[$name];
+                            return $this->headers[$key];
                         }
                     };
                 }

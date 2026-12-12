@@ -17,6 +17,7 @@ use Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor\MethodAnnotationControll
 use Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor\NoAnnotationController;
 use Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor\NonExistingAnnotationController;
 use Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor\ProfileAnnotationController;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Respect\Validation\Rules\Control;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -46,8 +47,6 @@ class ControllerEventResolverTest extends TestCase
     }
 
     /**
-     * @dataProvider annotationDataProvider
-     *
      * @param AbstractController $controller
      * @param string $actionName
      * @param string $validatorClass
@@ -60,6 +59,7 @@ class ControllerEventResolverTest extends TestCase
      * @throws UndeterminableValidatorException
      * @throws \ReflectionException
      */
+    #[DataProvider('annotationDataProvider')]
     public function testAnnotation(
         AbstractController $controller,
         string $actionName,

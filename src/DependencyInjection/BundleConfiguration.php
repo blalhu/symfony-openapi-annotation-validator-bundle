@@ -20,7 +20,7 @@ class BundleConfiguration implements ConfigurationInterface
     /**
      * @inheritDoc
      */
-    public function getConfigTreeBuilder()
+    public function getConfigTreeBuilder(): TreeBuilder
     {
         $treeBuilder = new TreeBuilder('pelso_open_api_validator_bundle');
         /** @var ArrayNodeDefinition $rootNode */

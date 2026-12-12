@@ -35,7 +35,7 @@ class ExceptionActionTest extends ExtensionKernelTestCase
 
         static::$kernel->handle(
             $request,
-            HttpKernelInterface::MASTER_REQUEST,
+            HttpKernelInterface::MAIN_REQUEST,
             false
         );
     }

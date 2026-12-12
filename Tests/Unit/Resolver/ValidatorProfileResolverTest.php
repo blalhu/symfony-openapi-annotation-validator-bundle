@@ -6,18 +6,18 @@ use Pelso\OpenAPIValidatorBundle\Annotation\Validator;
 use Pelso\OpenAPIValidatorBundle\Annotation\ValidatorProfile;
 use Pelso\OpenAPIValidatorBundle\Exceptions\NonExistingValidatorProfileException;
 use Pelso\OpenAPIValidatorBundle\Resolver\ValidatorProfileResolver;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class ValidatorProfileResolverTest extends TestCase
 {
     /**
-     * @dataProvider profileDataProvider
-     *
      * @param array $configs
      * @return void
      *
      * @throws NonExistingValidatorProfileException
      */
+    #[DataProvider('profileDataProvider')]
     public function testInvalidProfileName(array $configs): void
     {
         $resolver = new ValidatorProfileResolver($configs);
@@ -29,13 +29,12 @@ class ValidatorProfileResolverTest extends TestCase
     }
 
     /**
-     * @dataProvider profileDataProvider
-     *
      * @param array $configs
      * @return void
      *
      * @throws NonExistingValidatorProfileException
      */
+    #[DataProvider('profileDataProvider')]
     public function testValidatorValues(array $configs): void
     {
         $resolver = new ValidatorProfileResolver($configs);
