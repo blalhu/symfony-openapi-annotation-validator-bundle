@@ -42,10 +42,12 @@ class ValidatorProfileResolver
             throw new NonExistingValidatorProfileException();
         }
 
+        $formatter = $profileConfig['error_message_formatter'];
+
         return new Validator(
-            $profileConfig['provider_name'],
+            (string) $profileConfig['provider_name'],
             $profileConfig['error_actions'],
-            $profileConfig['error_message_formatter'],
+            $formatter === null ? null : (string) $formatter,
         );
     }
 }
