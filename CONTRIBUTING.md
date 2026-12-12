@@ -14,7 +14,7 @@ For typos and small documentation fixes, feel free to open a pull request direct
 Setting Up the Development Environment
 --------------------------------------
 
-Use the PHP version tested in [CI](.github/workflows/ci.yaml) for your branch (PHP 8.1 on this branch). From the repository root, run:
+Use the PHP version tested in [CI](.github/workflows/ci.yaml) for your branch (PHP 8.2 on this branch). From the repository root, run:
 
 ```shell
 composer install
@@ -23,7 +23,7 @@ composer install
 To install dependencies with Docker, run:
 
 ```shell
-docker run -it --user=root --volume ./:/home/app/docroot pelso/php-dev-xdebug:8.1 composer install
+docker run -it --user=root --volume ./:/home/app/docroot pelso/php-dev-xdebug:8.2 composer install
 ```
 
 For optional manual testing in a Symfony app, use the [dev-env repository](https://github.com/blalhu/dev-env__symfony-openapi-annotation-validator-bundle).
@@ -45,8 +45,8 @@ vendor/bin/phpcbf --standard=PSR12 src Tests
 To run these commands with Docker:
 
 ```shell
-docker run -it --user=root --volume ./:/home/app/docroot pelso/php-dev-xdebug:8.1 vendor/bin/phpcs --standard=PSR12 src Tests
-docker run -it --user=root --volume ./:/home/app/docroot pelso/php-dev-xdebug:8.1 vendor/bin/phpcbf --standard=PSR12 src Tests
+docker run -it --user=root --volume ./:/home/app/docroot pelso/php-dev-xdebug:8.2 vendor/bin/phpcs --standard=PSR12 src Tests
+docker run -it --user=root --volume ./:/home/app/docroot pelso/php-dev-xdebug:8.2 vendor/bin/phpcbf --standard=PSR12 src Tests
 ```
 
 Running Tests
@@ -62,8 +62,8 @@ From the repository root, run the unit suite (`Tests/Unit`) and the Symfony inte
 To run both suites with Docker:
 
 ```shell
-docker run -it --user=root --volume ./:/home/app/docroot pelso/php-dev-xdebug:8.1 ./vendor/bin/phpunit --testsuite unit --testdox
-docker run -it --user=root --volume ./:/home/app/docroot pelso/php-dev-xdebug:8.1 ./vendor/bin/phpunit --testsuite integration --testdox
+docker run -it --user=root --volume ./:/home/app/docroot pelso/php-dev-xdebug:8.2 ./vendor/bin/phpunit --testsuite unit --testdox
+docker run -it --user=root --volume ./:/home/app/docroot pelso/php-dev-xdebug:8.2 ./vendor/bin/phpunit --testsuite integration --testdox
 ```
 
 ### Code Coverage
@@ -78,8 +78,8 @@ XDEBUG_MODE=coverage ./vendor/bin/phpunit --testsuite integration --coverage-htm
 To run either command in Docker:
 
 ```shell
-docker run -it --user=root --volume ./:/home/app/docroot -e XDEBUG_MODE=coverage pelso/php-dev-xdebug:8.1 ./vendor/bin/phpunit --testsuite unit --coverage-html test_artifacts/Unit/coverage
-docker run -it --user=root --volume ./:/home/app/docroot -e XDEBUG_MODE=coverage pelso/php-dev-xdebug:8.1 ./vendor/bin/phpunit --testsuite integration --coverage-html test_artifacts/Integration/coverage
+docker run -it --user=root --volume ./:/home/app/docroot -e XDEBUG_MODE=coverage pelso/php-dev-xdebug:8.2 ./vendor/bin/phpunit --testsuite unit --coverage-html test_artifacts/Unit/coverage
+docker run -it --user=root --volume ./:/home/app/docroot -e XDEBUG_MODE=coverage pelso/php-dev-xdebug:8.2 ./vendor/bin/phpunit --testsuite integration --coverage-html test_artifacts/Integration/coverage
 ```
 
 Commit Messages

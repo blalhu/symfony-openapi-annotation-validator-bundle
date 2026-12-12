@@ -3,18 +3,18 @@
     "description": "OpenAPI validator Bundle for Symfony",
     "type": "symfony-bundle",
     "require": {
-        "php": ">=8.1",
+        "php": ">=8.2",
         "ext-json": "*",
-        "symfony/framework-bundle": "^6.4",
+        "symfony/framework-bundle": "^7.4",
         "league/openapi-psr7-validator": "^0.24",
-        "symfony/psr-http-message-bridge": "^6.4",
+        "symfony/psr-http-message-bridge": "^7.4",
         "nyholm/psr7": "~1.8.3",
-        "symfony/yaml": "^6.4"
+        "symfony/yaml": "^7.4"
     },
     "require-dev": {
         "squizlabs/php_codesniffer": "4.0.4",
-        "symfony/dependency-injection": "^6.4",
-        "phpunit/phpunit": "^10.5"
+        "symfony/dependency-injection": "^7.4",
+        "phpunit/phpunit": "^11.5"
     },
     "license": "MIT",
     "autoload": {
