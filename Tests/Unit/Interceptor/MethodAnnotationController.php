@@ -9,14 +9,14 @@ use Symfony\Component\HttpFoundation\Response;
 class MethodAnnotationController extends AbstractController
 {
     /**
-     * @Validator(
-     *     providerName="method",
-     *     errorActions={
-     *         "@pelso.openapi_validator_bundle.error_action.log"
-     *     }
-     * )
      * @return Response
      */
+    #[Validator(
+        providerName: 'method',
+        errorActions: [
+            '@pelso.openapi_validator_bundle.error_action.log',
+        ],
+    )]
     public function defaultAction(): Response
     {
         return new Response();

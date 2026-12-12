@@ -10,16 +10,15 @@ use Pelso\OpenAPIValidatorBundle\Annotation\Validator;
 class ValidatorAnnotationController
 {
     /**
-     * @Validator(
-     *      providerName="default",
-     *      errorActions={
-     *           "@pelso.openapi_validator_bundle.error_action.bad_request_response",
-     *           "@pelso.openapi_validator_bundle.error_action.log"
-     *      }
-     * )
-     *
      * @return Response
      */
+    #[Validator(
+        providerName: 'default',
+        errorActions: [
+            '@pelso.openapi_validator_bundle.error_action.bad_request_response',
+            '@pelso.openapi_validator_bundle.error_action.log',
+        ],
+    )]
     public function postAction(): Response
     {
         return new JsonResponse();

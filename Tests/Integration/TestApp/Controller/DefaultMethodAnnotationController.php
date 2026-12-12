@@ -10,10 +10,9 @@ use Pelso\OpenAPIValidatorBundle\Annotation\DefaultValidator;
 class DefaultMethodAnnotationController
 {
     /**
-     * @DefaultValidator
-     *
      * @return Response
      */
+    #[DefaultValidator]
     public function postAction(): Response
     {
         return new JsonResponse();

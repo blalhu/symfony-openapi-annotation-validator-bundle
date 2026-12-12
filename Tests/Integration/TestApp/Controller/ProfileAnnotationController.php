@@ -10,10 +10,9 @@ use Pelso\OpenAPIValidatorBundle\Annotation\ValidatorProfile;
 class ProfileAnnotationController
 {
     /**
-     * @ValidatorProfile(profileName="testProfileName")
-     *
      * @return Response
      */
+    #[ValidatorProfile('testProfileName')]
     public function postAction(): Response
     {
         return new JsonResponse();

@@ -7,9 +7,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Pelso\OpenAPIValidatorBundle\Annotation\DefaultValidator;
 
-/**
- * @DefaultValidator
- */
+#[DefaultValidator]
 class DefaultClassAnnotationController
 {
     public function postAction(): Response

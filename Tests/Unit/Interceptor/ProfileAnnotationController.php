@@ -8,9 +8,7 @@ use Pelso\OpenAPIValidatorBundle\Annotation\ValidatorProfile;
 
 class ProfileAnnotationController extends AbstractController
 {
-    /**
-     * @ValidatorProfile(profileName = "v_profile_name")
-     * */
+    #[ValidatorProfile('v_profile_name')]
     public function profileAnnotationAction(): Response
     {
         return new Response();

@@ -6,14 +6,12 @@ use Pelso\OpenAPIValidatorBundle\Annotation\Validator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * @Validator(
- *     providerName="default",
- *     errorActions={
- *         "@non-existing"
- *     }
- * )
- */
+#[Validator(
+    providerName: 'default',
+    errorActions: [
+        '@non-existing',
+    ],
+)]
 class NonExistingErrorActionAnnotationController extends AbstractController
 {
     public function defaultAction(): Response

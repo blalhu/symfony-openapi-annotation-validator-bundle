@@ -9,7 +9,6 @@
         "league/openapi-psr7-validator": "^0.24",
         "symfony/psr-http-message-bridge": "^6.4",
         "nyholm/psr7": "~1.8.3",
-        "doctrine/annotations": "^2.0",
         "symfony/yaml": "^6.4"
     },
     "require-dev": {

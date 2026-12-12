@@ -42,11 +42,10 @@ class ValidatorProfileResolver
             throw new NonExistingValidatorProfileException();
         }
 
-        $annotation = new Validator();
-        $annotation->providerName = $profileConfig['provider_name'];
-        $annotation->errorActions = $profileConfig['error_actions'];
-        $annotation->errorMessageFormatter = $profileConfig['error_message_formatter'];
-
-        return $annotation;
+        return new Validator(
+            $profileConfig['provider_name'],
+            $profileConfig['error_actions'],
+            $profileConfig['error_message_formatter'],
+        );
     }
 }

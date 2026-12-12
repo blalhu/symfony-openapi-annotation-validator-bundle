@@ -2,7 +2,6 @@
 
 namespace Pelso\OpenAPIValidatorBundle\Resolver;
 
-use Doctrine\Common\Annotations\AnnotationReader;
 use Pelso\OpenAPIValidatorBundle\Annotation\ValidatorAnnotationInterface;
 use Pelso\OpenAPIValidatorBundle\Annotation\ValidatorProfile;
 use Pelso\OpenAPIValidatorBundle\Exceptions\NonExistingValidatorProfileException;
@@ -12,10 +11,10 @@ use Symfony\Component\HttpKernel\Event\ControllerEvent;
 class ControllerEventResolver
 {
     /** @var ValidatorProfileResolver */
-    private $validatorProfileResolver;
+    private ValidatorProfileResolver $validatorProfileResolver;
 
     /** @var array<class-string<ValidatorAnnotationInterface|ValidatorProfile>> */
-    private $validatorAnnotationClasses;
+    private array $validatorAnnotationClasses;
 
     /** @param array<class-string<ValidatorAnnotationInterface|ValidatorProfile>> $validatorAnnotationClasses */
     public function __construct(
@@ -44,15 +43,14 @@ class ControllerEventResolver
         [$controllerObject, $actionName] = $controller;
         $reflectionClass = new \ReflectionClass($controllerObject);
         $reflectionMethod = new \ReflectionMethod($controllerObject, $actionName);
-        $reader = new AnnotationReader();
 
         $annotation = null;
         foreach ($this->validatorAnnotationClasses as $annotationClass) {
-            $annotation = $reader->getMethodAnnotation($reflectionMethod, $annotationClass);
+            $annotation = ($reflectionMethod->getAttributes($annotationClass)[0] ?? null)?->newInstance();
             if ($annotation !== null) {
                 break;
             }
-            $annotation = $reader->getClassAnnotation($reflectionClass, $annotationClass);
+            $annotation = ($reflectionClass->getAttributes($annotationClass)[0] ?? null)?->newInstance();
             if ($annotation !== null) {
                 break;
             }

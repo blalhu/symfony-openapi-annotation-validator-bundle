@@ -4,15 +4,13 @@ namespace Pelso\OpenAPIValidatorBundle\Tests\Unit\Annotation;
 
 use Pelso\OpenAPIValidatorBundle\Annotation\Validator;
 
-/**
- * @Validator(
- *     providerName="provider_name",
- *     errorActions={
- *          "@pelso.openapi_validator_bundle.error_action.header_notice",
- *          "@pelso.openapi_validator_bundle.error_action.log"
- *      }
- * )
- */
+#[Validator(
+    providerName: "provider_name",
+    errorActions: [
+        "@pelso.openapi_validator_bundle.error_action.header_notice",
+        "@pelso.openapi_validator_bundle.error_action.log"
+    ],
+)]
 class ValidatorAnnotationChecker
 {
     public function defaultAction()

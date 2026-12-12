@@ -2,8 +2,8 @@
 
 namespace Pelso\OpenAPIValidatorBundle\Tests\Unit\Annotation;
 
-use Doctrine\Common\Annotations\AnnotationReader;
 use Pelso\OpenAPIValidatorBundle\Annotation\DefaultValidator;
+use Pelso\OpenAPIValidatorBundle\Annotation\ValidatorAnnotationInterface;
 use PHPUnit\Framework\TestCase;
 
 class DefaultValidatorAnnotationTest extends TestCase
@@ -17,9 +17,8 @@ class DefaultValidatorAnnotationTest extends TestCase
 
         $checker = new DefaultValidatorAnnotationChecker();
         $reflectionClass = new \ReflectionClass($checker);
-        $reader = new AnnotationReader();
         /** @var ValidatorAnnotationInterface $annotation */
-        $this->loadedAnnotation = $reader->getClassAnnotation($reflectionClass, DefaultValidator::class);
+        $this->loadedAnnotation = ($reflectionClass->getAttributes(DefaultValidator::class)[0] ?? null)->newInstance();
     }
 
     public function testAnnotationValuePass(): void

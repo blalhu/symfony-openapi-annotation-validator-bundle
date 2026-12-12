@@ -4,9 +4,7 @@ namespace Pelso\OpenAPIValidatorBundle\Tests\Unit\Annotation;
 
 use Pelso\OpenAPIValidatorBundle\Annotation\DefaultValidator;
 
-/**
- * @DefaultValidator()
- */
+#[DefaultValidator]
 class DefaultValidatorAnnotationChecker
 {
 }

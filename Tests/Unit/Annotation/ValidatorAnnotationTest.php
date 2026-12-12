@@ -18,9 +18,8 @@ class ValidatorAnnotationTest extends TestCase
 
         $checker = new ValidatorAnnotationChecker();
         $reflectionClass = new \ReflectionClass($checker);
-        $reader = new AnnotationReader();
         /** @var ValidatorAnnotationInterface $annotation */
-        $this->loadedAnnotation = $reader->getClassAnnotation($reflectionClass, Validator::class);
+        $this->loadedAnnotation = ($reflectionClass->getAttributes(Validator::class)[0] ?? null)->newInstance();
     }
 
     public function testAnnotationValuePass(): void
@@ -51,9 +50,8 @@ class ValidatorAnnotationTest extends TestCase
     {
         $checker = new ValidatorAnnotationCheckerWithFormatter();
         $reflectionClass = new \ReflectionClass($checker);
-        $reader = new AnnotationReader();
         /** @var ValidatorAnnotationInterface $annotation */
-        $loadedAnnotation = $reader->getClassAnnotation($reflectionClass, Validator::class);
+        $loadedAnnotation = ($reflectionClass->getAttributes(Validator::class)[0] ?? null)->newInstance();
 
         $this->assertEquals(
             '@my.custom.message.formatter',

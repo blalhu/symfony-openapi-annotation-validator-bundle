@@ -10,15 +10,14 @@ use Pelso\OpenAPIValidatorBundle\Annotation\Validator;
 class ExceptionActionController
 {
     /**
-     * @Validator(
-     *      providerName="default",
-     *      errorActions={
-     *           "@pelso.openapi_validator_bundle.error_action.exception"
-     *      }
-     * )
-     *
      * @return Response
      */
+    #[Validator(
+        providerName: 'default',
+        errorActions: [
+            '@pelso.openapi_validator_bundle.error_action.exception',
+        ],
+    )]
     public function postAction(): Response
     {
         return new JsonResponse();

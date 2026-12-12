@@ -6,14 +6,12 @@ use Pelso\OpenAPIValidatorBundle\Annotation\Validator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * @Validator(
- *     providerName="class",
- *     errorActions={
- *         "@pelso.openapi_validator_bundle.error_action.log"
- *     }
- * )
- */
+#[Validator(
+    providerName: 'class',
+    errorActions: [
+        '@pelso.openapi_validator_bundle.error_action.log',
+    ],
+)]
 class ClassAnnotationController extends AbstractController
 {
     public function defaultAction(): Response

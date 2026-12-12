@@ -4,7 +4,7 @@
 
 # Symfony OpenAPI Annotation Validator Bundle
 
-This Symfony bundle lets you opt into OpenAPI request validation with controller annotations. It intercepts requests before the controller runs and, behind the scenes, delegates validation to [`league/openapi-psr7-validator`](https://github.com/thephpleague/openapi-psr7-validator). This keeps validation logic out of your controllers.
+This Symfony bundle lets you opt into OpenAPI request validation with native PHP attributes on controllers. It intercepts requests before the controller runs and, behind the scenes, delegates validation to [`league/openapi-psr7-validator`](https://github.com/thephpleague/openapi-psr7-validator). This keeps validation logic out of your controllers.
 
 ## Requirements and Compatibility
 
@@ -54,7 +54,7 @@ pelso_open_api_validator_bundle:
       uri: '%kernel.project_dir%/config/openapi.yaml'
 ```
 
-Add `@DefaultValidator` to a controller action. This example uses Symfony annotation routing.
+Add `#[DefaultValidator]` to a controller action. This example uses Symfony attribute routing.
 
 ```php
 <?php
@@ -64,14 +64,12 @@ namespace App\Controller;
 use Pelso\OpenAPIValidatorBundle\Annotation\DefaultValidator;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 final class HelloController
 {
-    /**
-     * @Route("/hello", methods={"GET"})
-     * @DefaultValidator
-     */
+    #[Route('/hello', methods: ['GET'])]
+    #[DefaultValidator]
     public function __invoke(Request $request): JsonResponse
     {
         return new JsonResponse(['hello' => $request->query->get('name')]);
@@ -79,7 +77,7 @@ final class HelloController
 }
 ```
 
-`GET /hello?name=Ada` reaches the controller and returns `{"hello":"Ada"}`. `GET /hello` returns HTTP 400 because `name` is required. `@DefaultValidator` also logs the validation failure.
+`GET /hello?name=Ada` reaches the controller and returns `{"hello":"Ada"}`. `GET /hello` returns HTTP 400 because `name` is required. `#[DefaultValidator]` also logs the validation failure.
 
 ## Configuration Examples
 
@@ -96,7 +94,22 @@ profiles:
       - '@pelso.openapi_validator_bundle.error_action.log'
 ```
 
-Replace `@DefaultValidator` with `@ValidatorProfile(profileName="public_api")` and import `Pelso\OpenAPIValidatorBundle\Annotation\ValidatorProfile`. You can apply the profile to individual actions or to the controller class. A method-level validator takes precedence over a class-level validator.
+Replace `#[DefaultValidator]` with `#[ValidatorProfile(profileName: 'public_api')]` and import `Pelso\OpenAPIValidatorBundle\Annotation\ValidatorProfile`. You can apply the profile to individual actions or to the controller class.
+
+### Configure a validator directly
+
+Import `Pelso\OpenAPIValidatorBundle\Annotation\Validator` and use this attribute in place of `#[DefaultValidator]` to specify the provider and error actions directly.
+
+```php
+#[Validator(
+    providerName: 'default',
+    errorActions: ['@pelso.openapi_validator_bundle.error_action.bad_request_response'],
+)]
+```
+
+Omit `errorMessageFormatter` or pass `null` to use the default formatter. For a custom formatter, pass its service reference as `errorMessageFormatter`.
+
+The bundle checks validator types in the order listed in `pelso_open_api_validator_bundle.annotations`. For each type, it checks the controller method first, then the controller class. The first match wins.
 
 ### Use a custom OpenAPI provider
 
@@ -144,6 +157,22 @@ services:
 ```
 
 Add `error_message_formatter: '@App\OpenApi\PublicErrorFormatter'` to the `public_api` profile. The formatter supplies the message used by the profile's error actions, including the response detail and the log message.
+
+## Migrate from Doctrine annotations
+
+Convert the bundle's controller docblock annotations to native attributes. The bundle reads validation metadata through PHP reflection, so old `@...` declarations will no longer activate validation.
+
+| Doctrine annotation | Native PHP attribute |
+| --- | --- |
+| `@DefaultValidator` | `#[DefaultValidator]` |
+| `@Validator(providerName="default", errorActions={"@app.error_action"})` | `#[Validator(providerName: 'default', errorActions: ['@app.error_action'])]` |
+| `@ValidatorProfile(profileName="public_api")` | `#[ValidatorProfile(profileName: 'public_api')]` |
+
+Keep the existing validator imports under `Pelso\OpenAPIValidatorBundle\Annotation` and apply each attribute to the same controller class or method. The `annotations` configuration key still lists the supported validator classes.
+
+For custom validators, replace Doctrine's `@Annotation` and `@Target` markers with `#[\Attribute(\Attribute::TARGET_CLASS | \Attribute::TARGET_METHOD)]` or the targets your validator supports. Accept attribute arguments in the constructor, keep implementing `ValidatorAnnotationInterface`, and list the class in `annotations`.
+
+If you also migrate Symfony routes from `@Route` to `#[Route]`, update the route import to `Symfony\Component\Routing\Attribute\Route` and use an attribute route loader. Remove `doctrine/annotations` from your application if you no longer use it elsewhere.
 
 ## Contributing
 

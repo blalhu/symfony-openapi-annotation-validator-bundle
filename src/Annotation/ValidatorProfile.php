@@ -2,12 +2,12 @@
 
 namespace Pelso\OpenAPIValidatorBundle\Annotation;
 
-/**
- * @Annotation
- * @Target({"CLASS", "METHOD"})
- */
+use Attribute;
+
+#[Attribute(Attribute::TARGET_CLASS | Attribute::TARGET_METHOD)]
 final class ValidatorProfile
 {
-    /** @var string */
-    public $profileName;
+    public function __construct(public readonly string $profileName)
+    {
+    }
 }

@@ -2,12 +2,10 @@
 
 namespace Pelso\OpenAPIValidatorBundle\Tests\Unit\Interceptor;
 
+use Attribute;
 use Pelso\OpenAPIValidatorBundle\Annotation\ValidatorAnnotationInterface;
 
-/**
- * @Annotation
- * @Target({"CLASS", "METHOD"})
- */
+#[Attribute(Attribute::TARGET_CLASS | Attribute::TARGET_METHOD)]
 class NotRegisteredValidatorAnnotation implements ValidatorAnnotationInterface
 {
     public function getProviderName(): string

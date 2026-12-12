@@ -24,8 +24,7 @@ class ValidatorProfileResolverTest extends TestCase
 
         $this->expectException(NonExistingValidatorProfileException::class);
 
-        $validatorProfile = new ValidatorProfile();
-        $validatorProfile->profileName = 'profile_x2';
+        $validatorProfile = new ValidatorProfile('profile_x2');
         $resolver->resolveAsValidator($validatorProfile);
     }
 
@@ -40,13 +39,12 @@ class ValidatorProfileResolverTest extends TestCase
     public function testValidatorValues(array $configs): void
     {
         $resolver = new ValidatorProfileResolver($configs);
-        $validatorProfile = new ValidatorProfile();
-        $validatorProfile->profileName = 'profile_x1';
+        $validatorProfile = new ValidatorProfile('profile_x1');
         /** @var Validator $validator */
         $validator = $resolver->resolveAsValidator($validatorProfile);
 
-        $this->assertEquals('provider1', $validator->providerName);
-        $this->assertEquals(['@action1', '@action2'], $validator->errorActions);
+        $this->assertEquals('provider1', $validator->getProviderName());
+        $this->assertEquals(['@action1', '@action2'], $validator->getErrorActions());
     }
 
     public static function profileDataProvider(): array
