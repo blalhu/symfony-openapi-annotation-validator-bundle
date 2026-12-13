@@ -1,6 +1,11 @@
 Contributing
 ============
 
+Reporting Security Vulnerabilities
+----------------------------------
+
+Follow the [security policy](SECURITY.md) to report a suspected vulnerability privately.
+
 Reporting Bugs and Requesting Features
 --------------------------------------
 
@@ -33,7 +38,7 @@ Coding Standards
 
 Follow PSR-12 in `src` and `Tests`. Use `=== false` for negative boolean checks and PHPDoc for types PHP cannot express, such as array element types.
 
-Address findings introduced by your changes in Codacy, SonarCloud, and SymfonyInsight. The README badges link to their reports.
+Address findings introduced by your changes in Codacy, SonarCloud, and SymfonyInsight. The README links to Codacy and SymfonyInsight.
 
 Use PHP_CodeSniffer to check PSR-12 compliance and PHPCBF to apply fixes.
 
@@ -85,14 +90,14 @@ docker run -it --user=root --volume ./:/home/app/docroot -e XDEBUG_MODE=coverage
 Commit Messages
 ---------------
 
-Follow the specifications of [conventionalcommits.org](https://www.conventionalcommits.org/en/v1.0.0/#specification),
-the only change: if there's any issue related to a commit, it should be mentioned on the beginning of the commit message:
+Use a single line with no body. Follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/#specification) and prepend the issue number when applicable.
 
-`[issue_id] <type>[optional scope]: <description>`
+`#1 feat: initiate project`
 
-Where the `issue_id` matches with the following regular: `\#(?<id>\d+)`
+Release Tags
+------------
 
-Example for the first issue: `#1 feat: initiate project`
+Use Semantic Versioning without a leading `v` in Git tags. For example, tag a release candidate as `3.0.0-rc.1` and the stable release as `3.0.0`. See the [compatibility table](README.md#requirements-and-compatibility) for the bundle major version assigned to each Symfony line.
 
 Submitting Pull Requests
 ------------------------
