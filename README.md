@@ -1,14 +1,22 @@
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/8333976cb88b49268ceee334bbedde4e)](https://app.codacy.com/gh/blalhu/symfony-openapi-annotation-validator-bundle/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
-[![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=blalhu_symfony-openapi-annotation-validator-bundle&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=blalhu_symfony-openapi-annotation-validator-bundle)
-[![SymfonyInsight](https://insight.symfony.com/projects/c80b068e-b511-464b-b69a-4346bf4e5f54/mini.svg)](https://insight.symfony.com/projects/c80b068e-b511-464b-b69a-4346bf4e5f54)
+[![Codacy (default branch)](https://app.codacy.com/project/badge/Grade/8333976cb88b49268ceee334bbedde4e)](https://app.codacy.com/gh/blalhu/symfony-openapi-annotation-validator-bundle/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
+[![SymfonyInsight (project)](https://insight.symfony.com/projects/c80b068e-b511-464b-b69a-4346bf4e5f54/mini.svg)](https://insight.symfony.com/projects/c80b068e-b511-464b-b69a-4346bf4e5f54)
 
 # Symfony OpenAPI Annotation Validator Bundle
 
-This Symfony bundle lets you opt into OpenAPI request validation with controller annotations. It intercepts requests before the controller runs and, behind the scenes, delegates validation to [`league/openapi-psr7-validator`](https://github.com/thephpleague/openapi-psr7-validator). This keeps validation logic out of your controllers.
+This Symfony bundle lets you opt into OpenAPI request validation with Doctrine annotations on controllers. It intercepts requests before the controller runs and, behind the scenes, delegates validation to [`league/openapi-psr7-validator`](https://github.com/thephpleague/openapi-psr7-validator). This keeps validation logic out of your controllers.
 
 ## Requirements and Compatibility
 
+| Bundle line (planned) | Symfony | Minimum PHP |
+| --- | --- | --- |
+| 4.x | `^8.2` | 8.4 |
+| 3.x | `^7.4` | 8.2 |
+| 2.x | `^6.4` | 8.1 |
+| 1.x | `5.4.*` | 7.2.5 |
+
 This branch targets Symfony 5.4 and is tested in CI on PHP 7.2. Use PHP 7.2.5 or later to satisfy the Symfony dependencies.
+
+The bundle supports OpenAPI 3.0.x definitions in YAML and JSON. Support for newer specifications depends on the underlying validator and is not guaranteed.
 
 ## Installation
 
@@ -22,30 +30,15 @@ If the bundle is missing from `config/bundles.php`, add this entry to the return
 Pelso\OpenAPIValidatorBundle\PelsoOpenAPIValidatorBundle::class => ['all' => true],
 ```
 
-## Quick Start
+## Controller validation examples
 
-Save this minimal definition as `config/openapi.yaml`.
+Enable Symfony annotation routing for `src/Controller/` and choose one example. Each pairs a complete `config/packages/pelso_open_api_validator_bundle.yaml` configuration with `src/Controller/HelloController.php`.
 
-```yaml
-openapi: 3.0.3
-info:
-  title: Example API
-  version: '1.0.0'
-paths:
-  /hello:
-    get:
-      parameters:
-        - name: name
-          in: query
-          required: true
-          schema:
-            type: string
-      responses:
-        '200':
-          description: A greeting
-```
+All three assume your existing OpenAPI definition at `config/openapi.yaml` declares `GET /hello` with a required string query parameter named `name`. With that definition, `GET /hello?name=Ada` returns `{"hello":"Ada"}` and `GET /hello` returns HTTP 400.
 
-Register it as the `default` provider in `config/packages/pelso_open_api_validator_bundle.yaml`.
+### `@DefaultValidator`
+
+Use the built-in defaults to return HTTP 400 and log the validation failure. The provider must be named `default`.
 
 ```yaml
 pelso_open_api_validator_bundle:
@@ -53,8 +46,6 @@ pelso_open_api_validator_bundle:
     - name: default
       uri: '%kernel.project_dir%/config/openapi.yaml'
 ```
-
-Add `@DefaultValidator` to a controller action. This example uses Symfony annotation routing.
 
 ```php
 <?php
@@ -72,31 +63,92 @@ final class HelloController
      * @Route("/hello", methods={"GET"})
      * @DefaultValidator
      */
-    public function __invoke(Request $request): JsonResponse
+    public function hello(Request $request): JsonResponse
     {
         return new JsonResponse(['hello' => $request->query->get('name')]);
     }
 }
 ```
 
-`GET /hello?name=Ada` reaches the controller and returns `{"hello":"Ada"}`. `GET /hello` returns HTTP 400 because `name` is required. `@DefaultValidator` also logs the validation failure.
+### `@Validator`
 
-## Configuration Examples
-
-### Reuse a named profile
-
-Add the following under the existing `pelso_open_api_validator_bundle` key. The profile uses the same spec and keeps the HTTP 400 response and logging.
+Match `providerName` to the YAML provider name and choose the error actions on the method. This example returns HTTP 400 without invoking the bundle’s log action.
 
 ```yaml
-profiles:
-  - profile_name: public_api
-    provider_name: default
-    error_actions:
-      - '@pelso.openapi_validator_bundle.error_action.bad_request_response'
-      - '@pelso.openapi_validator_bundle.error_action.log'
+pelso_open_api_validator_bundle:
+  openapi_yaml_list:
+    - name: greetings
+      uri: '%kernel.project_dir%/config/openapi.yaml'
 ```
 
-Replace `@DefaultValidator` with `@ValidatorProfile(profileName="public_api")` and import `Pelso\OpenAPIValidatorBundle\Annotation\ValidatorProfile`. You can apply the profile to individual actions or to the controller class. A method-level validator takes precedence over a class-level validator.
+```php
+<?php
+
+namespace App\Controller;
+
+use Pelso\OpenAPIValidatorBundle\Annotation\Validator;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Annotation\Route;
+
+final class HelloController
+{
+    /**
+     * @Route("/hello", methods={"GET"})
+     * @Validator(providerName="greetings", errorActions={"@pelso.openapi_validator_bundle.error_action.bad_request_response"})
+     */
+    public function hello(Request $request): JsonResponse
+    {
+        return new JsonResponse(['hello' => $request->query->get('name')]);
+    }
+}
+```
+
+Omit `errorMessageFormatter` to use the default formatter. For a custom formatter, pass its service reference as `errorMessageFormatter`.
+
+### `@ValidatorProfile`
+
+Share validation settings across controllers. The annotation selects `public_api`, whose `provider_name` refers to `greetings`. This profile returns HTTP 400 and logs the failure.
+
+```yaml
+pelso_open_api_validator_bundle:
+  openapi_yaml_list:
+    - name: greetings
+      uri: '%kernel.project_dir%/config/openapi.yaml'
+  profiles:
+    - profile_name: public_api
+      provider_name: greetings
+      error_actions:
+        - '@pelso.openapi_validator_bundle.error_action.bad_request_response'
+        - '@pelso.openapi_validator_bundle.error_action.log'
+```
+
+```php
+<?php
+
+namespace App\Controller;
+
+use Pelso\OpenAPIValidatorBundle\Annotation\ValidatorProfile;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Annotation\Route;
+
+final class HelloController
+{
+    /**
+     * @Route("/hello", methods={"GET"})
+     * @ValidatorProfile(profileName="public_api")
+     */
+    public function hello(Request $request): JsonResponse
+    {
+        return new JsonResponse(['hello' => $request->query->get('name')]);
+    }
+}
+```
+
+### Annotation precedence
+
+The bundle checks validator types in the order listed in `pelso_open_api_validator_bundle.annotations`. For each type, it checks the controller method first, then the controller class. The first match wins.
 
 ### Use a custom OpenAPI provider
 
@@ -112,7 +164,54 @@ openapi_provider_list:
 
 ## Validation Errors
 
-The bad request action returns HTTP 400 with `Content-Type: application/problem+json`. Its response includes `type`, `title`, `status`, and `detail`.
+### Built-in error actions
+
+When validation fails, the bundle runs the actions in the order listed in `@Validator`'s `errorActions` or a profile's `error_actions`. Use the same service references in PHP and YAML.
+
+| Service reference | What happens on failure |
+| --- | --- |
+| `@pelso.openapi_validator_bundle.error_action.bad_request_response` | Replaces the original controller with one that returns HTTP 400 and an `application/problem+json` body containing `type`, `title`, `status` and `detail`. Subsequent actions still run. |
+| `@pelso.openapi_validator_bundle.error_action.log` | Logs the formatted message at the `error` level with the exception in the log context. Used alone, it lets the controller run. |
+| `@pelso.openapi_validator_bundle.error_action.header_notice` | Sets `X-Pelso-OpenAPI-Validation-Error` on the incoming **request** so the controller can read the formatted message. It does not add a response header or stop the controller. |
+| `@pelso.openapi_validator_bundle.error_action.exception` | Throws a `ValidationErrorException` with the formatted message. Symfony handles the exception and subsequent actions do not run. |
+
+`@DefaultValidator` combines `bad_request_response` and `log`. To log a failure before throwing an exception, put `log` before `exception`.
+
+### Extend a built-in error action
+
+All four actions implement `ErrorActionInterface`. You can extend a built-in class or replace its service with your own implementation of that interface. Registering a new service with only the `pelso.error_action` tag does not make its ID available to the interceptor.
+
+For example, create `src/OpenApi/MarkInvalidRequest.php` to store the formatted message for a response listener and keep the built-in HTTP 400 response.
+
+```php
+<?php
+
+namespace App\OpenApi;
+
+use Pelso\OpenAPIValidatorBundle\Action\BadRequestResponseErrorAction;
+use Pelso\OpenAPIValidatorBundle\Exceptions\ValidationErrorException;
+use Symfony\Component\HttpKernel\Event\ControllerEvent;
+
+final class MarkInvalidRequest extends BadRequestResponseErrorAction
+{
+    public function triggerAction(
+        string $formattedErrorMessage,
+        ValidationErrorException $exception,
+        ControllerEvent $controllerEvent
+    ): void {
+        $controllerEvent->getRequest()->attributes->set('openapi_error', $formattedErrorMessage);
+        parent::triggerAction($formattedErrorMessage, $exception, $controllerEvent);
+    }
+}
+```
+
+Override the service in `config/services.yaml`. This applies to every use of `bad_request_response`, including `@DefaultValidator` and the `public_api` profile above. Keep the existing action references.
+
+```yaml
+services:
+  pelso.openapi_validator_bundle.error_action.bad_request_response:
+    class: App\OpenApi\MarkInvalidRequest
+```
 
 ### Override the error formatter
 
@@ -135,15 +234,13 @@ final class PublicErrorFormatter implements ValidationErrorExceptionMessageForma
 }
 ```
 
-Register and tag it in `config/services.yaml`.
+Override the default formatter in `config/services.yaml`. All actions using the default formatter receive this message, including the response and logging actions in the `public_api` profile.
 
 ```yaml
 services:
-  App\OpenApi\PublicErrorFormatter:
-    tags: ['pelso.validation_error_message_formatter']
+  pelso.openapi_validator_bundle.validation_error_message_formatter.default:
+    class: App\OpenApi\PublicErrorFormatter
 ```
-
-Add `error_message_formatter: '@App\OpenApi\PublicErrorFormatter'` to the `public_api` profile. The formatter supplies the message used by the profile's error actions, including the response detail and the log message.
 
 ## Contributing
 
