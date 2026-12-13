@@ -99,6 +99,8 @@ Release Tags
 
 Use Semantic Versioning without a leading `v` in Git tags. For example, tag a release candidate as `2.0.0-rc.1` and the stable release as `2.0.0`. See the [compatibility table](README.md#requirements-and-compatibility) for the bundle major version assigned to each Symfony line.
 
+Tag a commit from `6.4` only after CI passes for that exact commit. Push one tag at a time. GitHub reruns CI for the tag. Once the package is registered and the GitHub hook is enabled, Packagist indexes the tag independently and may publish it before that run finishes.
+
 Submitting Pull Requests
 ------------------------
 
