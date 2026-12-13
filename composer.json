@@ -1,6 +1,23 @@
 {
     "name": "pelso/openapi-validator-bundle",
-    "description": "OpenAPI validator Bundle for Symfony",
+    "description": "Validate Symfony HTTP requests against OpenAPI definitions using PHP attributes, reusable validation profiles and customizable error actions.",
+    "keywords": [
+        "symfony",
+        "symfony-bundle",
+        "openapi",
+        "openapi-validator",
+        "request-validation",
+        "aop",
+        "rest-api",
+        "api",
+        "php-attributes"
+    ],
+    "homepage": "https://github.com/blalhu/symfony-openapi-annotation-validator-bundle",
+    "support": {
+        "issues": "https://github.com/blalhu/symfony-openapi-annotation-validator-bundle/issues",
+        "source": "https://github.com/blalhu/symfony-openapi-annotation-validator-bundle/tree/7.4",
+        "docs": "https://github.com/blalhu/symfony-openapi-annotation-validator-bundle/blob/7.4/README.md"
+    },
     "type": "symfony-bundle",
     "require": {
         "php": ">=8.2",
